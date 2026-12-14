@@ -79,6 +79,7 @@
       <figcaption>A. Representative trace from the C4-electrode; shaded regions mark individual PSWEs.<br>B. MPF over time; PSWEs are detected at 1–6 Hz for at least 5 seconds.<br>C. Voltage, MPF, and spectrograms for three example PSWEs.</figcaption>
     </figure>
     <p>PSWEs are a promising diagnostic and prognostic biomarker of epilepsy.</p>
+    <p><a href="legacy-comparison.html">Comparison with legacy PSWE code →</a></p>
   </section>
 
   <section class="content-section">
@@ -114,6 +115,23 @@
     <ul><li>Generate consolidated reports containing recording-level and event-level PSWE features.</li><li>Batch convert preprocessed or original recording data.</li><li>Save individual PSWE epoch waveforms as JSON files.</li><li>Export median power frequency arrays.</li></ul>
   </section>
     </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Upcoming updates</h2>
+    <p>Planned or under consideration. None of these is available yet, and clinical use of any of them will need validation first.</p>
+    <ul>
+      <li><strong>ECoG analysis:</strong> PSWE detection for intracranial recordings, defined against the legacy ECoG workflow.</li>
+      <li><strong>Live detection:</strong> PSWE analysis while the EEG is being recorded. This will be tested first by streaming existing recordings in successive windows to simulate acquisition.</li>
+      <li><strong>Paroxysm scanner:</strong> an MPF-based search for paroxysmal events beyond the slow-wave range, sweeping wide ranges of frequency bands and minimum durations.</li>
+      <li><strong>Preprocessing universe selector:</strong> run a dataset through a defined set of preprocessing alternatives (filters, line-noise removal, reference, ICA algorithm and threshold) and choose the pipeline that best balances noise reduction against rejected data.</li>
+      <li><strong>PSWE event explorer:</strong> inspect detected PSWEs with synchronized EEG, MPF and scalp maps, and compute event-level features.</li>
+      <li><strong>Remote datasets:</strong> staging recordings from OpenNeuro, the TUH EEG Corpus and the Harvard/BDSP archive for batch analysis.</li>
+      <li><strong>Artifact-associated event filtering:</strong> optional removal of high-amplitude and eye-opening-associated slow events.</li>
+      <li><strong>Clinical reports:</strong> clinician-reviewed patient reports for deployment settings such as rural Zambia.</li>
+      <li><strong>Automated EEG interpretation:</strong> a separate, clinician-in-the-loop extension.</li>
+      <li><strong>Distribution:</strong> a Windows installer and a Python package (PyPI).</li>
+    </ul>
   </section>
 
   <section class="content-section">

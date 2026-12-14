@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparison of NeuroWeave with the legacy MATLAB PSWE code, and replication of the TUH analyses in Serlin et al., eBioMedicine 2025.">
+  <title>NeuroWeave: comparison with legacy PSWE code</title>
+  <style>
+    :root { color-scheme: dark; --text: #f5f6fa; --muted: #c9ceda; --border: rgba(199, 207, 229, .22); --link: #a7edb4; --shadow: 0 24px 70px rgba(5, 7, 12, .22); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--text); background: radial-gradient(circle at 92% 8%, rgba(194, 78, 224, .30), transparent 38rem), linear-gradient(145deg, #2b303e 0%, #232632 48%, #4a2e54 100%); background-attachment: fixed; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.65; }
+    main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    h1, h2, h3 { font-weight: 650; line-height: 1.2; letter-spacing: -.02em; }
+    h1 { margin: 0 0 14px; font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 20px; font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
+    h3 { margin: 28px 0 12px; font-size: 1.15rem; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 14px; padding-left: 1.6em; }
+    li + li { margin-top: 4px; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+    a:hover { text-decoration: underline; }
+    strong { font-weight: 600; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .88em; padding: 1px 5px; background: rgba(7, 9, 14, .35); border: 1px solid var(--border); }
+    .topbar { width: 100vw; margin-left: calc(50% - 50vw); padding: 14px max(24px, calc((100vw - 1180px) / 2)); background: rgba(194, 198, 210, .11); border-bottom: 1px solid rgba(210, 215, 228, .18); font-size: 1rem; }
+    .topbar img { width: 28px; height: 28px; vertical-align: middle; margin-right: 8px; }
+    .title-block { padding: 44px 0 20px; }
+    .byline { color: var(--muted); font-size: 1rem; }
+    .content-section { margin-bottom: 28px; padding: clamp(22px, 4vw, 44px); background: linear-gradient(145deg, rgba(19, 22, 30, .72), rgba(18, 16, 25, .58)); border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+    .content-section > p, .content-section > ul, .content-section > ol { max-width: 980px; }
+    .abstract p { color: var(--text); }
+    .abstract strong { color: var(--link); }
+    .figure { margin: 26px 0 26px; }
+    .figure img { display: block; width: 100%; height: auto; padding: 10px; background: #fff; border: 1px solid var(--border); }
+    .figure figcaption { margin-top: 12px; color: var(--muted); font-size: .95rem; line-height: 1.55; max-width: 1040px; }
+    .refs { font-size: .92rem; color: var(--muted); }
+    .pending { margin: 26px 0; padding: 36px 24px; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 12px, rgba(255,255,255,.06) 12px 24px); border: 1px dashed rgba(199, 207, 229, .5); }
+    .pending strong { display: block; color: var(--text); font-size: 1.1rem; margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+    th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; background: rgba(7, 9, 14, .3); }
+    td.num { font-variant-numeric: tabular-nums; min-width: 9em; }
+    td:first-child { min-width: 15em; }
+    .tag { display: inline-block; padding: 0 7px; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; }
+    .tag.ok { color: #a7edb4; } .tag.diff { color: #f5c26b; } .tag.pend { color: #c9ceda; }
+    .table-note { color: var(--muted); font-size: .88rem; }
+    footer { width: 100vw; margin: 28px 0 0 calc(50% - 50vw); padding: 22px max(24px, calc((100vw - 1180px) / 2)); background: rgba(194, 198, 210, .11); border-top: 1px solid rgba(210, 215, 228, .18); color: var(--muted); font-size: 1rem; text-align: center; }
+    @media (max-width: 640px) { body { font-size: 17px; } main { width: calc(100% - 24px); } .content-section { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="topbar"><a href="index.html"><img src="assets/neuroweave-logo.png" alt="">NeuroWeave</a> &nbsp;/&nbsp; Comparison with legacy PSWE code</nav>
+
+  <header class="title-block">
+    <h1>Comparison with legacy PSWE code</h1>
+    <p class="byline">Technical note · NeuroWeave 4.x · Friedman Lab, Dalhousie University · December 2026</p>
+  </header>
+
+
+  <section class="content-section abstract">
+    <h2>Summary</h2>
+    <p><strong>Background.</strong> NeuroWeave is a Python port of the MATLAB code used to detect paroxysmal slow wave events (PSWEs) in our earlier studies. NeuroWeave reports somewhat more time in PSWEs than the MATLAB code, so we tested whether it reproduces the published results.</p>
+    <p><strong>Methods.</strong> We reanalysed the 1,064 Temple University Hospital (TUH) EEGs from the exploratory cohort of <a href="https://doi.org/10.1016/j.ebiom.2025.105780">Serlin et al.</a> (<em>eBioMedicine</em>, 2025): 161 without epilepsy, 188 with clinically verified epilepsy and 715 with epilepsy identified by natural language processing (NLP). Preprocessing used the same settings as the original analysis. We compared the two outputs recording by recording and found where the difference came from. We then repeated each TUH analysis in the paper with both outputs.</p>
+    <p><strong>Results.</strong> Time in PSWEs from the two implementations was strongly correlated (Spearman ρ = 0.91; ICC = 0.89). NeuroWeave was higher by 5.7 percentage points (pp) on average. Almost all of this difference came from how event duration is counted: the MATLAB code counts each event about 2 s shorter than the EEG it covers. Applying the MATLAB counting rule to NeuroWeave's events removed the difference (median +0.7 pp). Every TUH finding reported as significant in the paper was reproduced in the same direction, with similar or smaller p values. For example, epilepsy vs non-epilepsy time in PSWEs gave p = 0.003 with the original code and p = 0.001 with NeuroWeave, and refractory vs drug-responsive gave p = 0.024 and p = 0.006. Discrimination was unchanged (AUC 0.593 vs 0.599). In the external Bonn cohort (50 drug-responsive, 44 drug-resistant), NeuroWeave reproduced the separation of drug-resistant from drug-responsive patients with higher discrimination (AUC 0.828 vs 0.749 for time in PSWEs) and the association with seizure outcome after surgery (p = 0.008 vs 0.035).</p>
+    <p><strong>Conclusion.</strong> NeuroWeave reproduces the published PSWE findings in both cohorts. The higher time in PSWEs comes from a known difference in duration counting.</p>
+  </section>
+
+  <section class="content-section">
+    <h2>1. Introduction</h2>
+    <p>A PSWE is a period in which the median power frequency (MPF) of the EEG stays between 1 and 6 Hz for at least 5 s, in at least two channels at the same time. The method was developed and published using MATLAB scripts with EEGLAB preprocessing. NeuroWeave ports this method to Python, using MNE-Python for preprocessing, and adds features the scripts did not have: import of most clinical EEG formats, batch analysis that can resume after interruption, spectral and topographic summaries, event-level features and patient reports. In this note, "legacy" refers to the original MATLAB scripts.</p>
+    <p>A port can change results even when the method is unchanged. Different analysis teams working on the same data reach different conclusions (Botvinik-Nezer et al., 2020; Trübutschek et al., 2024), and the same pipeline can give different results on different operating systems (Glatard et al., 2015). In EEG, the choice and implementation of filtering, re-referencing and artifact removal change downstream measures (Delorme, 2023). Moving from MATLAB and EEGLAB to Python and MNE changes the filter code, the ICA implementation and the ICLabel classifier, and the port also fixed inconsistencies in the original scripts. This note measures how these changes affect PSWE outcomes and the findings of Serlin et al. (2025).</p>
+  </section>
+
+  <section class="content-section">
+    <h2>2. Methods</h2>
+    <h3>2.1 Cohort</h3>
+    <p>The 1,064 TUH EEG Corpus recordings of the eBioMedicine exploratory cohort, identified by patient and session and matched one-to-one to the archived results of the original analysis. Group summaries computed from these results reproduce the published values, for example median time in PSWEs of 24.9%, 35.9% and 37.7% for non-epilepsy, epilepsy and NLP-epilepsy. All 1,064 recordings completed in NeuroWeave without failure.</p>
+    <h3>2.2 Pipelines</h3>
+    <p>Two details in the published methods differ from the analysis that was actually run. Artifact subspace reconstruction (EEGLAB <code>clean_rawdata</code>) was not applied. Slow windows were defined as 1 ≤ MPF &lt; 6 Hz, not MPF ≤ 6 Hz. NeuroWeave follows the analysis that was run.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Step</th><th>Legacy (MATLAB / EEGLAB)</th><th>NeuroWeave (Python / MNE)</th></tr></thead>
+      <tbody>
+        <tr><td>Segments</td><td>Merged with <code>pop_mergeset</code></td><td>Concatenated with MNE; boundaries retained</td></tr>
+        <tr><td>Resampling</td><td>250 Hz</td><td>250 Hz</td></tr>
+        <tr><td>Filter</td><td>1–45 Hz, <code>pop_eegfiltnew</code> (Hamming-windowed sinc FIR)</td><td>1–45 Hz, MNE FIR (Hamming-windowed)</td></tr>
+        <tr><td>Artifact subspace reconstruction</td><td>Not applied (<code>clean_artifacts</code> disabled in the analysed run)</td><td>Not applied</td></tr>
+        <tr><td>Reference</td><td>Average</td><td>Average</td></tr>
+        <tr><td>ICA</td><td>Extended Infomax (<code>runica</code>), 19 components on rank-18 data, random initialisation</td><td>Extended Infomax (MNE), rank-validated to 18 components, seed 97</td></tr>
+        <tr><td>Component rejection</td><td>EEGLAB ICLabel; dominant class muscle, eye or heart with p ≥ 0.90</td><td>mne-icalabel; same classes and threshold</td></tr>
+        <tr><td>MPF</td><td>2 s rectangular windows, 1 s step (<code>buffer</code>, first window zero-padded); <code>medfreq</code></td><td>2 s rectangular windows, 1 s step; periodogram median frequency, matching <code>medfreq</code> to machine precision</td></tr>
+        <tr><td>Slow window</td><td>1 ≤ MPF &lt; 6 Hz</td><td>1 ≤ MPF &lt; 6 Hz</td></tr>
+        <tr><td>Channel event</td><td>≥ 5 consecutive slow windows</td><td>≥ 5 s of EEG covered by consecutive slow windows (≥ 4 windows)</td></tr>
+        <tr><td>Global event</td><td>≥ 2 channels with simultaneous channel events, ≥ 5 windows</td><td>≥ 2 channels (10% of channels, minimum 2), ≥ 5 s covered</td></tr>
+        <tr><td>Event duration</td><td><em>n</em> − 1 s for <em>n</em> windows</td><td><em>n</em> + 1 s for <em>n</em> windows (time actually covered)</td></tr>
+        <tr><td>Recording edges</td><td>Runs reaching the last window are dropped (except a first global run)</td><td>Kept</td></tr>
+        <tr><td>Persistent slowing</td><td>Time in PSWEs set to 99%</td><td>Measured value; flagged</td></tr>
+      </tbody>
+    </table></div>
+    <h3>2.3 Analyses</h3>
+    <ol>
+      <li><strong>Agreement.</strong> Spearman correlation, ICC(A,1), and Bland-Altman bias with 95% limits of agreement for time in PSWEs. The paired differences were also tested within each cohort (Wilcoxon signed-rank, Benjamini-Hochberg FDR).</li>
+      <li><strong>Source of the difference.</strong> The legacy detection rules were added one at a time to NeuroWeave's saved per-channel events. Preprocessing and MPF stay the same in every step, so whatever difference remains comes from preprocessing:
+        <ul>
+          <li>(A) NeuroWeave as reported;</li>
+          <li>(B) legacy global-event duration counting and ≥ 5 window threshold;</li>
+          <li>(C) legacy ≥ 5 window channel threshold;</li>
+          <li>(D) legacy edge handling and 99% persistent-slowing cap.</li>
+        </ul></li>
+      <li><strong>Replication.</strong> Each TUH analysis in the paper was repeated on legacy and NeuroWeave values with the paper's tests:
+        <ul>
+          <li>two-sided Mann-Whitney U;</li>
+          <li>Benjamini-Hochberg FDR across the 19 channels;</li>
+          <li>ROC AUC.</li>
+        </ul>
+        The paper's seven-channel outcomes (C4, P3, P4, F7, F8, T3/T7, T4/T8) were recomputed for NeuroWeave by applying its global rule to those channels' stored events. Applied to all 19 channels, this recalculation gives the same time in PSWEs as NeuroWeave reports.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>3. Results</h2>
+    <h3>3.1 Agreement and source of the offset</h3>
+    <figure class="figure">
+      <img src="assets/legacy/legacy_agreement.png" alt="Scatter plot, Bland-Altman plot and bias decomposition comparing NeuroWeave and legacy time in PSWEs">
+      <figcaption><strong>Figure 1.</strong> (a) Time in PSWEs per recording, NeuroWeave vs legacy; dashed line is identity. (b) Bland-Altman plot: mean bias +5.7 pp, 95% limits of agreement −20.7 to +32.0 pp. The offset grows slightly with PSWE burden (slope 0.06), as expected from a fixed amount per event. (c) Mean (bars) and median (◆) difference from legacy after each legacy rule is applied in turn to NeuroWeave's own events. Rule B, the event-duration count, removes the offset.</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <caption class="table-note" style="caption-side: top; text-align: left; padding-bottom: 8px;"><strong>Table 1.</strong> Difference from legacy time in PSWEs (n = 1,064).</caption>
+      <thead><tr><th>Step</th><th>Mean time in PSWEs</th><th>Mean difference</th><th>Median difference</th><th>Within 2 pp</th><th>ICC(A,1)</th></tr></thead>
+      <tbody>
+        <tr><td>Legacy (reference)</td><td class="num">40.2%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>A. NeuroWeave as reported</td><td class="num">45.8%</td><td class="num">+5.66 pp</td><td class="num">+6.20 pp</td><td class="num">17%</td><td class="num">0.893</td></tr>
+        <tr><td>B. + legacy duration count</td><td class="num">39.3%</td><td class="num">−0.85 pp</td><td class="num">+0.73 pp</td><td class="num">39%</td><td class="num">0.907</td></tr>
+        <tr><td>C. + legacy channel window count</td><td class="num">37.6%</td><td class="num">−2.54 pp</td><td class="num">−0.26 pp</td><td class="num">45%</td><td class="num">—</td></tr>
+        <tr><td>D. + legacy edge handling, 99% cap</td><td class="num">37.4%</td><td class="num">−2.73 pp</td><td class="num">−0.34 pp</td><td class="num">45%</td><td class="num">0.901</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">The SD of the paired difference stays at about 13.5 pp in every step. The remaining scatter therefore does not come from detection rules.</p>
+
+    <h3>3.2 Replication of the eBioMedicine TUH analyses</h3>
+    <figure class="figure">
+      <img src="assets/legacy/ebio_fig1_replication.png" alt="Relative band power, PSWE rate and time in PSWEs by group, legacy and NeuroWeave">
+      <figcaption><strong>Figure 2.</strong> Replication of eBioMedicine Fig. 1a and 1c, legacy (top) and NeuroWeave (bottom). Higher theta and lower alpha in epilepsy, a higher PSWE rate in epilepsy than non-epilepsy, and longer time in PSWEs in both epilepsy groups than non-epilepsy are reproduced. Absolute band fractions differ because NeuroWeave uses different band edges (δ 1–4, θ 4–8, α 8–13, β 13–30, γ 30–45 Hz) and Welch settings, so the group contrasts are comparable but the levels are not.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/legacy/ebio_fig2_replication.png" alt="Per-channel FDR significance and seven-channel time and duration, legacy and NeuroWeave">
+      <figcaption><strong>Figure 3.</strong> Replication of eBioMedicine Fig. 2b–d. (Left) Per-channel time in PSWEs, verified epilepsy vs non-epilepsy, FDR-corrected across 19 channels. The paper reported seven channels (F7, F8, T3, T4, P3, P4, C4). The original results give six of them (T3 at q = 0.051). NeuroWeave gives all seven plus C3. (Middle, right) Time in PSWEs and mean PSWE duration over the seven channels, all epilepsy (n = 903) vs non-epilepsy (n = 161). Bars: mean ± SEM.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/legacy/ebio_fig3_replication.png" alt="Seven-channel time in PSWEs by number of ASMs and by refractoriness, legacy and NeuroWeave">
+      <figcaption><strong>Figure 4.</strong> Replication of eBioMedicine Fig. 3a, 3c and 3d: seven-channel time in PSWEs by number of antiseizure medications and by refractoriness, and mean PSWE duration by refractoriness. The cluster analysis (Fig. 3e–f) is not reproduced here.</figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="assets/legacy/ebio_topomaps.png" alt="Scalp maps of median per-channel time in PSWEs by group, and epilepsy minus non-epilepsy difference maps, legacy and NeuroWeave">
+      <figcaption><strong>Figure 5.</strong> Scalp distribution of time in PSWEs. The paper's Fig. 2a shows maps for six individual patients; here the same measure is summarised by group. (Left three columns) Median per-channel time in PSWEs, on one colour scale for both implementations. (Right) Difference in medians between verified epilepsy and non-epilepsy; white dots mark channels significant after FDR correction. Both implementations show the same pattern: most slowing over the anterior temporal (F7, F8) and central-parietal regions, with the largest group difference over the right anterior temporal region. NeuroWeave values are higher everywhere, and its group differences are larger (2.9–11.8 pp vs 2.1–9.2 pp).</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/legacy/ebio_fig1d_distribution.png" alt="PSWEs per minute against time in PSWEs for legacy and NeuroWeave, and histograms of time in PSWEs">
+      <figcaption><strong>Figure 6.</strong> Replication of eBioMedicine Fig. 1d and the distribution of time in PSWEs. (Left, middle) PSWE rate rises with time in PSWEs, peaks at about 55%, and then falls as events merge into longer ones. Both implementations show this arch. (Right) NeuroWeave has fewer recordings with no PSWEs (10 vs 63) and more at 97.5% or above (80 vs 38). The first follows from the channel threshold: a run of four slow windows covers 5 s of EEG and counts in NeuroWeave, but not in the legacy code, which requires five windows. The second follows from the duration count and from the legacy 99% cap on persistent slowing.</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <caption class="table-note" style="caption-side: top; text-align: left; padding-bottom: 8px;"><strong>Table 2.</strong> Published findings, the original results and NeuroWeave. Values are medians unless marked as means; p values from two-sided Mann-Whitney U.</caption>
+      <thead><tr><th>Finding (eBioMedicine)</th><th>Published</th><th>Legacy (original results)</th><th>NeuroWeave</th><th>Replicated</th></tr></thead>
+      <tbody>
+        <tr><td>Relative theta higher, alpha lower in epilepsy vs non-epilepsy (Fig 1a)</td><td class="num">θ p = 0.006; α p = 0.010</td><td class="num">θ p = 0.006; α p = 0.010</td><td class="num">θ p = 0.0001; α p = 0.011</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>PSWEs/min, epilepsy vs non-epilepsy, means (Fig 1c)</td><td class="num">1.349 vs 1.161; p = 0.035</td><td class="num">1.349 vs 1.162; p = 0.035</td><td class="num">1.654 vs 1.368; p = 0.006</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Time in PSWEs: non-epilepsy / epilepsy / NLP-epilepsy (Fig 1c)</td><td class="num">24.9 / 35.9 / 37.7%; p = 0.003, &lt; 0.0001</td><td class="num">24.9 / 35.9 / 37.7%; p = 0.003, &lt; 0.0001</td><td class="num">26.8 / 44.9 / 43.8%; p = 0.001, &lt; 0.0001</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Epilepsy vs NLP-epilepsy not different (Fig 1c)</td><td class="num">ns</td><td class="num">p = 0.23</td><td class="num">p = 0.11</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Channels significant after FDR (Fig 2b)</td><td class="num">7: F7, F8, T3, T4, P3, P4, C4</td><td class="num">6 (T3 q = 0.051)</td><td class="num">8: the published 7 + C3</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Seven-channel time in PSWEs, epilepsy vs non-epilepsy (Fig 2c)</td><td class="num">20.8 vs 11.0%; p &lt; 0.0001</td><td class="num">20.8 vs 11.0%; p = 0.0001</td><td class="num">26.9 vs 14.6%; p &lt; 0.0001</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Seven-channel mean duration, means (Fig 2d)</td><td class="num">20.8 vs 9.2 s; p &lt; 0.001</td><td class="num">18.2 vs 9.2 s; p &lt; 0.001</td><td class="num">24.8 vs 11.5 s; p &lt; 0.001</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>≥ 3 ASMs vs untreated (Fig 3a)</td><td class="num">25.5 vs 16.5%; p = 0.016</td><td class="num">25.4 vs 16.6%; p = 0.016</td><td class="num">40.3 vs 23.5%; p = 0.002</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>1–2 vs ≥ 3 ASMs (Fig 3a)</td><td class="num">p = 0.104</td><td class="num">p = 0.104</td><td class="num">p = 0.016</td><td><span class="tag diff">Stronger</span></td></tr>
+        <tr><td>Refractory vs drug-responsive time in PSWEs (Fig 3c)</td><td class="num">25.7 vs 19.4%; p = 0.024</td><td class="num">25.7 vs 19.5%; p = 0.024</td><td class="num">36.1 vs 25.8%; p = 0.006</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Refractory vs drug-responsive mean duration, means (Fig 3d)</td><td class="num">63.9 vs 15.2 s; p = 0.007</td><td class="num">41.2 vs 15.2 s; p = 0.016</td><td class="num">62.7 vs 19.8 s; p = 0.008</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Cluster analysis and odds ratio for refractoriness (Fig 3e–f)</td><td class="num">OR 1.9 (1.2–2.9)</td><td class="num">—</td><td class="num">—</td><td><span class="tag pend">Pending</span></td></tr>
+        <tr><td>Bonn: 7-channel time in PSWEs, DRE vs drug-responsive (Fig 4a, c)</td><td class="num">64.5 vs 30.4%; AUC 0.740</td><td class="num">64.5 vs 29.0%; AUC 0.749</td><td class="num">72.0 vs 13.9%; AUC 0.828</td><td><span class="tag diff">Stronger</span></td></tr>
+        <tr><td>Bonn: 7-channel mean duration, DRE vs drug-responsive (Fig 4b, c)</td><td class="num">AUC 0.829</td><td class="num">29.8 vs 9.4 s; AUC 0.832</td><td class="num">30.9 vs 7.5 s; AUC 0.869</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Bonn: time in PSWEs, Engel IB–IV vs IA (Fig 4d)</td><td class="num">p = 0.038 (13 vs 24)</td><td class="num">p = 0.035 (11 vs 26)</td><td class="num">p = 0.008 (11 vs 26)</td><td><span class="tag ok">Yes</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">Group sizes differ slightly from the paper in places (for example 238 vs 239 untreated, and 799 vs 800 drug-responsive in the original results). The refractory mean duration in the original results (41.2 s) is lower than the published 63.9 s.</p>
+    <div class="table-wrap"><table>
+      <caption class="table-note" style="caption-side: top; text-align: left; padding-bottom: 8px;"><strong>Table 3.</strong> Discrimination (ROC AUC).</caption>
+      <thead><tr><th>Contrast</th><th>Legacy</th><th>NeuroWeave</th></tr></thead>
+      <tbody>
+        <tr><td>Epilepsy (n = 188) vs non-epilepsy (n = 161), time in PSWEs</td><td class="num">0.593</td><td class="num">0.599</td></tr>
+        <tr><td>All epilepsy (n = 903) vs non-epilepsy (n = 161), seven-channel time</td><td class="num">0.597</td><td class="num">0.622</td></tr>
+        <tr><td>Refractory (n = 104) vs drug-responsive (n = 799), seven-channel time</td><td class="num">0.568</td><td class="num">0.583</td></tr>
+        <tr><td>Bonn: DRE (n = 44) vs drug-responsive (n = 50), seven-channel time</td><td class="num">0.749</td><td class="num">0.828</td></tr>
+        <tr><td>Bonn: DRE (n = 44) vs drug-responsive (n = 50), seven-channel mean duration</td><td class="num">0.832</td><td class="num">0.869</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>3.3 External validation (Bonn)</h3>
+    <p>We used the patients of the published validation: 44 adults with drug-resistant epilepsy (DRE) and 50 with drug-responsive epilepsy. One drug-responsive recording (16.7 h) was excluded as a duration outlier. Legacy values are shown for the same 94 patients; with all 51 drug-responsive patients they reproduce the published values exactly.</p>
+    <figure class="figure">
+      <img src="assets/legacy/bonn_fig4_replication.png" alt="Seven-channel time in PSWEs and mean duration by drug response, ROC curves and Engel outcome, legacy and NeuroWeave">
+      <figcaption><strong>Figure 7.</strong> Replication of eBioMedicine Fig. 4 (University Hospital Bonn). (a, b) Seven-channel time in PSWEs and mean PSWE duration were longer in DRE than in drug-responsive patients with both implementations (p &lt; 0.0001). (c) Discrimination was higher with NeuroWeave: AUC 0.828 vs 0.749 for time in PSWEs and 0.869 vs 0.832 for mean duration. (d) Time in PSWEs was longer in patients who were not seizure-free (Engel IB–IV) 12 months after surgery (legacy p = 0.035, NeuroWeave p = 0.008). The paper compared 24 Engel IA with 13 Engel IB–IV patients after unilobar resection. The archived clinical data does not record which resections were unilobar, so all 37 patients with a recorded Engel class are used here (26 vs 11).</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/legacy/bonn_topomaps.png" alt="Scalp maps of median time in PSWEs for drug-responsive and DRE patients, and their difference, legacy and NeuroWeave">
+      <figcaption><strong>Figure 8.</strong> Scalp distribution of time in PSWEs in the Bonn cohort. Time in PSWEs is longer in DRE over the whole scalp with both implementations, and all 19 channels differ after FDR correction. NeuroWeave gives lower values than the legacy code in drug-responsive patients (median of the seven channels 13.9% vs 29.0%) and higher values in DRE (72.0% vs 64.5%), which widens the group difference.</figcaption>
+    </figure>
+  </section>
+
+  <section class="content-section">
+    <h2>4. Discussion</h2>
+    <p>NeuroWeave reproduces the TUH and Bonn findings of Serlin et al. (2025). The group differences, their direction, the channels involved and the discrimination are all preserved, and several contrasts are slightly stronger. NeuroWeave's higher time in PSWEs is explained by event duration: the MATLAB code counts each event about 2 s shorter than the EEG its windows cover, while NeuroWeave counts the full span. Applying the MATLAB rule to NeuroWeave's events removes the difference.</p>
+    <p>Some recordings still differ after this correction. These differences come from preprocessing, mainly ICA, which is implemented differently in EEGLAB and MNE. In the MATLAB pipeline ICA also started from a random point on each run, so repeated runs of the same recording could differ. NeuroWeave fixes the ICA starting point and saves the settings and software versions with each result, so a rerun gives the same output.</p>
+    <p>Results are comparable within a study as long as one implementation is used throughout. Values from the MATLAB code and from NeuroWeave should not be pooled without accounting for the duration difference.</p>
+    <p><strong>Limitations.</strong></p>
+    <ul>
+      <li>MPF and active-channel outcomes were not compared. Serlin et al. did not report them, and the legacy active-channel calculation contained a known error.</li>
+      <li>The cluster analysis (Fig. 3e–f) has not yet been repeated.</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>Data and code</h2>
+    <p>The analysis scripts, per-recording outputs and statistics are stored with the TUH reanalysis, together with the exact code version, library versions and settings used. The TUH EEG Corpus is available from the Neural Engineering Data Consortium at Temple University.</p>
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Botvinik-Nezer R, et al. Variability in the analysis of a single neuroimaging dataset by many teams. <em>Nature</em>. 2020;582:84–88. <a href="https://doi.org/10.1038/s41586-020-2314-9">doi:10.1038/s41586-020-2314-9</a></li>
+      <li>Delorme A. EEG is better left alone. <em>Scientific Reports</em>. 2023;13:2372. <a href="https://doi.org/10.1038/s41598-023-27528-0">doi:10.1038/s41598-023-27528-0</a></li>
+      <li>Glatard T, et al. Reproducibility of neuroimaging analyses across operating systems. <em>Frontiers in Neuroinformatics</em>. 2015;9:12. <a href="https://doi.org/10.3389/fninf.2015.00012">doi:10.3389/fninf.2015.00012</a></li>
+      <li>Serlin Y, Imtiaz H, et al. Paroxysmal cortical slowing linked to drug-resistant epilepsy. <em>eBioMedicine</em>. 2025;116:105780. <a href="https://doi.org/10.1016/j.ebiom.2025.105780">doi:10.1016/j.ebiom.2025.105780</a></li>
+      <li>Trübutschek D, et al. EEGManyPipelines: a large-scale, grassroots multi-analyst study of electroencephalography analysis practices in the wild. <em>Journal of Cognitive Neuroscience</em>. 2024;36(2):217–224. <a href="https://doi.org/10.1162/jocn_a_02087">doi:10.1162/jocn_a_02087</a></li>
+    </ul>
+  </section>
+
+  <footer><a href="index.html">← Back to NeuroWeave</a></footer>
+</main>
+</body>
+</html>
