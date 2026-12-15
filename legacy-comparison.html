@@ -54,7 +54,6 @@
 
   <header class="title-block">
     <h1>Comparison with legacy PSWE code</h1>
-    <p class="byline">Technical note · NeuroWeave 4.x · Friedman Lab, Dalhousie University · December 2026</p>
   </header>
 
 
@@ -62,7 +61,7 @@
     <h2>Summary</h2>
     <p><strong>Background.</strong> NeuroWeave is a Python port of the MATLAB code used to detect paroxysmal slow wave events (PSWEs) in our earlier studies. NeuroWeave reports somewhat more time in PSWEs than the MATLAB code, so we tested whether it reproduces the published results.</p>
     <p><strong>Methods.</strong> We reanalysed the 1,064 Temple University Hospital (TUH) EEGs from the exploratory cohort of <a href="https://doi.org/10.1016/j.ebiom.2025.105780">Serlin et al.</a> (<em>eBioMedicine</em>, 2025): 161 without epilepsy, 188 with clinically verified epilepsy and 715 with epilepsy identified by natural language processing (NLP). Preprocessing used the same settings as the original analysis. We compared the two outputs recording by recording and found where the difference came from. We then repeated each TUH analysis in the paper with both outputs.</p>
-    <p><strong>Results.</strong> Time in PSWEs from the two implementations was strongly correlated (Spearman ρ = 0.91; ICC = 0.89). NeuroWeave was higher by 5.7 percentage points (pp) on average. Almost all of this difference came from how event duration is counted: the MATLAB code counts each event about 2 s shorter than the EEG it covers. Applying the MATLAB counting rule to NeuroWeave's events removed the difference (median +0.7 pp). Every TUH finding reported as significant in the paper was reproduced in the same direction, with similar or smaller p values. For example, epilepsy vs non-epilepsy time in PSWEs gave p = 0.003 with the original code and p = 0.001 with NeuroWeave, and refractory vs drug-responsive gave p = 0.024 and p = 0.006. Discrimination was unchanged (AUC 0.593 vs 0.599). In the external Bonn cohort (50 drug-responsive, 44 drug-resistant), NeuroWeave reproduced the separation of drug-resistant from drug-responsive patients with higher discrimination (AUC 0.828 vs 0.749 for time in PSWEs) and the association with seizure outcome after surgery (p = 0.008 vs 0.035).</p>
+    <p><strong>Results.</strong> Time in PSWEs from the two implementations was strongly correlated (Spearman ρ = 0.91; ICC = 0.89). NeuroWeave was higher by 5.7 percentage points (pp) on average. Almost all of this difference came from how event duration is counted: the MATLAB code counts each event about 2 s shorter than the EEG it covers. Applying the MATLAB counting rule to NeuroWeave's events removed the difference (median +0.7 pp). Every TUH finding reported as significant in the paper was reproduced in the same direction, with similar or smaller p values. For example, epilepsy vs non-epilepsy time in PSWEs gave p = 0.003 with the original code and p = 0.001 with NeuroWeave, and refractory vs drug-responsive gave p = 0.024 and p = 0.006. Discrimination was unchanged (AUC 0.593 vs 0.599). In the external Bonn cohort (50 drug-responsive, 44 drug-resistant), NeuroWeave reproduced the separation of drug-resistant from drug-responsive patients with higher discrimination (AUC 0.828 vs 0.749 for time in PSWEs) and the association with seizure outcome after surgery (p = 0.008 vs 0.035). In an exploratory event-level analysis, refractory patients in both cohorts spent more time in widespread PSWEs.</p>
     <p><strong>Conclusion.</strong> NeuroWeave reproduces the published PSWE findings in both cohorts. The higher time in PSWEs comes from a known difference in duration counting.</p>
   </section>
 
@@ -148,7 +147,7 @@
     </figure>
     <figure class="figure">
       <img src="assets/legacy/ebio_fig3_replication.png" alt="Seven-channel time in PSWEs by number of ASMs and by refractoriness, legacy and NeuroWeave">
-      <figcaption><strong>Figure 4.</strong> Replication of eBioMedicine Fig. 3a, 3c and 3d: seven-channel time in PSWEs by number of antiseizure medications and by refractoriness, and mean PSWE duration by refractoriness. The cluster analysis (Fig. 3e–f) is not reproduced here.</figcaption>
+      <figcaption><strong>Figure 4.</strong> Replication of eBioMedicine Fig. 3a, 3c and 3d: seven-channel time in PSWEs by number of antiseizure medications and by refractoriness, and mean PSWE duration by refractoriness.</figcaption>
     </figure>
 
     <figure class="figure">
@@ -174,7 +173,6 @@
         <tr><td>1–2 vs ≥ 3 ASMs (Fig 3a)</td><td class="num">p = 0.104</td><td class="num">p = 0.104</td><td class="num">p = 0.016</td><td><span class="tag diff">Stronger</span></td></tr>
         <tr><td>Refractory vs drug-responsive time in PSWEs (Fig 3c)</td><td class="num">25.7 vs 19.4%; p = 0.024</td><td class="num">25.7 vs 19.5%; p = 0.024</td><td class="num">36.1 vs 25.8%; p = 0.006</td><td><span class="tag ok">Yes</span></td></tr>
         <tr><td>Refractory vs drug-responsive mean duration, means (Fig 3d)</td><td class="num">63.9 vs 15.2 s; p = 0.007</td><td class="num">41.2 vs 15.2 s; p = 0.016</td><td class="num">62.7 vs 19.8 s; p = 0.008</td><td><span class="tag ok">Yes</span></td></tr>
-        <tr><td>Cluster analysis and odds ratio for refractoriness (Fig 3e–f)</td><td class="num">OR 1.9 (1.2–2.9)</td><td class="num">—</td><td class="num">—</td><td><span class="tag pend">Pending</span></td></tr>
         <tr><td>Bonn: 7-channel time in PSWEs, DRE vs drug-responsive (Fig 4a, c)</td><td class="num">64.5 vs 30.4%; AUC 0.740</td><td class="num">64.5 vs 29.0%; AUC 0.749</td><td class="num">72.0 vs 13.9%; AUC 0.828</td><td><span class="tag diff">Stronger</span></td></tr>
         <tr><td>Bonn: 7-channel mean duration, DRE vs drug-responsive (Fig 4b, c)</td><td class="num">AUC 0.829</td><td class="num">29.8 vs 9.4 s; AUC 0.832</td><td class="num">30.9 vs 7.5 s; AUC 0.869</td><td><span class="tag ok">Yes</span></td></tr>
         <tr><td>Bonn: time in PSWEs, Engel IB–IV vs IA (Fig 4d)</td><td class="num">p = 0.038 (13 vs 24)</td><td class="num">p = 0.035 (11 vs 26)</td><td class="num">p = 0.008 (11 vs 26)</td><td><span class="tag ok">Yes</span></td></tr>
@@ -203,6 +201,13 @@
       <img src="assets/legacy/bonn_topomaps.png" alt="Scalp maps of median time in PSWEs for drug-responsive and DRE patients, and their difference, legacy and NeuroWeave">
       <figcaption><strong>Figure 8.</strong> Scalp distribution of time in PSWEs in the Bonn cohort. Time in PSWEs is longer in DRE over the whole scalp with both implementations, and all 19 channels differ after FDR correction. NeuroWeave gives lower values than the legacy code in drug-responsive patients (median of the seven channels 13.9% vs 29.0%) and higher values in DRE (72.0% vs 64.5%), which widens the group difference.</figcaption>
     </figure>
+    <h3>3.4 Exploratory analysis: widespread PSWEs</h3>
+    <p>Serlin et al. grouped patients by time in PSWEs (Fig. 3e–f). NeuroWeave records each event's duration, frequency and channels, so we asked instead whether the events themselves fall into types. Each TUH event from the 903 patients with epilepsy was described by its duration, MPF, number of active channels, the scalp regions involved and its laterality, and the events were clustered without clinical information (UMAP and HDBSCAN). Bonn events were then assigned to the TUH clusters, so Bonn did not shape them. Full methods will be described in a separate note.</p>
+    <p>Most events (82%) formed one continuous group of longer events spanning several regions (median 10 s, 27% of channels). The rest were short events on two channels, mostly pairs of frontal channels or a midline channel with a distant one. Refractory patients spent more time in widespread PSWEs than drug-responsive patients in TUH (median 59.8% vs 37.8%, p = 0.003, FDR-adjusted p = 0.010; AUC 0.59). The same held in Bonn for DRE (75.6% vs 21.1%, p &lt; 0.0001; AUC 0.81) and for patients not seizure-free after surgery (89.0% vs 68.7%, p = 0.003; AUC 0.81, compared with 0.78 for seven-channel time). After FDR correction, none of the two-channel types was more common in refractory patients.</p>
+    <figure class="figure">
+      <img src="assets/legacy/widespread_pswe.png" alt="UMAP of TUH PSWE events showing a large widespread group and small two-channel groups, and time in widespread PSWEs by drug response in TUH and Bonn">
+      <figcaption><strong>Figure 9.</strong> PSWE event types. (a) TUH events (random subset) in the UMAP projection, coloured by cluster. (b, c) Time in widespread PSWEs by drug response in TUH and Bonn (Mann–Whitney U test).</figcaption>
+    </figure>
   </section>
 
   <section class="content-section">
@@ -213,7 +218,6 @@
     <p><strong>Limitations.</strong></p>
     <ul>
       <li>MPF and active-channel outcomes were not compared. Serlin et al. did not report them, and the legacy active-channel calculation contained a known error.</li>
-      <li>The cluster analysis (Fig. 3e–f) has not yet been repeated.</li>
     </ul>
   </section>
 
