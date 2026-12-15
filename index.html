@@ -14,21 +14,21 @@
   <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/neuroweave-logo.png">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#232632">
-  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261216" type="image/svg+xml">
-  <link rel="icon" href="assets/neuroweave-logo.png?v=20261216" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=20261216">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261217" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261217" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261217">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261216" alt="" width="30" height="30">NeuroWeave</a>
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261217" alt="" width="30" height="30">NeuroWeave</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="legacy-comparison.html">Validation</a></li>
-        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>
@@ -38,7 +38,7 @@
 <main id="content">
   <section class="hero">
     <div class="hero-lockup">
-      <img class="hero-logo" src="assets/neuroweave-logo.svg?v=20261216" alt="NeuroWeave logo" width="116" height="116">
+      <img class="hero-logo" src="assets/neuroweave-logo.svg?v=20261217" alt="NeuroWeave logo" width="116" height="116">
       <h1>NeuroWeave</h1>
     </div>
     <p class="lead">An EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs).</p>
@@ -48,7 +48,7 @@
       <li>In development</li>
     </ul>
     <div class="hero-actions">
-      <a class="button primary" href="legacy-comparison.html">See the validation</a>
+      <a class="button primary" href="validation.html">See the validation</a>
       <a class="button" href="publications.html">Publications</a>
     </div>
   </section>
@@ -60,7 +60,7 @@
       <div class="stat"><span class="stat-value">ρ = 0.91</span><span class="stat-label">agreement in time in PSWEs between the two implementations</span></div>
       <div class="stat"><span class="stat-value">0.83</span><span class="stat-label">AUC separating drug-resistant from drug-responsive patients in the Bonn cohort (MATLAB code: 0.75)</span></div>
     </div>
-    <p class="highlights-link"><a href="legacy-comparison.html">Read the full comparison →</a></p>
+    <p class="highlights-link"><a href="validation.html">All validation results →</a></p>
   </section>
 
   <section class="content-section" id="pswe">
@@ -81,7 +81,7 @@
       </div>
     </div>
     <figure class="figure medium">
-      <img src="assets/pswe-detection.png?v=20261216" alt="Example of paroxysmal slow wave event detection" width="942" height="546" loading="lazy" decoding="async">
+      <img src="assets/pswe-detection.png?v=20261217" alt="Example of paroxysmal slow wave event detection" width="942" height="546" loading="lazy" decoding="async">
       <figcaption>A. Representative trace from the C4-electrode; shaded regions mark individual PSWEs.<br>B. MPF over time; PSWEs are detected at 1–6 Hz for at least 5 seconds.<br>C. Voltage, MPF, and spectrograms for three example PSWEs.</figcaption>
     </figure>
   </section>
@@ -115,19 +115,8 @@
 
   <section class="content-section" id="roadmap">
     <h2>Roadmap</h2>
-    <p>Planned or under consideration. None of these is available yet, and clinical use of any of them will need validation first.</p>
-    <ul class="roadmap-list">
-      <li><strong>ECoG analysis</strong>PSWE detection for intracranial recordings, defined against the legacy ECoG workflow.</li>
-      <li><strong>Live detection</strong>PSWE analysis while the EEG is being recorded, tested first by streaming existing recordings in successive windows.</li>
-      <li><strong>Paroxysm scanner</strong>An MPF-based search for paroxysmal events beyond the slow-wave range, sweeping frequency bands and minimum durations.</li>
-      <li><strong>Preprocessing universe selector</strong>Run a dataset through a set of preprocessing alternatives and choose the pipeline that best balances noise reduction against rejected data.</li>
-      <li><strong>PSWE event explorer</strong>Inspect detected PSWEs with synchronized EEG, MPF and scalp maps, and compute event-level features.</li>
-      <li><strong>Remote datasets</strong>Stage recordings from OpenNeuro, the TUH EEG Corpus and the Harvard/BDSP archive for batch analysis.</li>
-      <li><strong>Artifact-associated event filtering</strong>Optional removal of high-amplitude and eye-opening-associated slow events.</li>
-      <li><strong>Clinical reports</strong>Clinician-reviewed patient reports for deployment settings such as rural Zambia.</li>
-      <li><strong>Automated EEG interpretation</strong>A separate, clinician-in-the-loop extension.</li>
-      <li><strong>Distribution</strong>A Windows installer and a Python package (PyPI).</li>
-    </ul>
+    <p>Planned work includes ECoG analysis, live detection during recording, a PSWE event explorer, access to remote datasets, and a Windows installer and Python package. None of these is available yet.</p>
+    <p><a class="button" href="roadmap.html">See the full roadmap →</a></p>
   </section>
 </main>
 
@@ -137,8 +126,8 @@
       <ul class="footer-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="legacy-comparison.html">Validation</a></li>
-        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>

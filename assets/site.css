@@ -151,3 +151,5 @@ td:first-child { min-width: 15em; }
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+.after-papers { margin: 18px 0 0; }
+.roadmap-list + h3 { margin-top: 30px; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroWeave: Validation</title>
+  <meta name="description" content="How NeuroWeave is checked against the published PSWE method, and the results of each validation study.">
+  <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/validation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroWeave">
+  <meta property="og:title" content="NeuroWeave: Validation">
+  <meta property="og:description" content="How NeuroWeave is checked against the published PSWE method, and the results of each validation study.">
+  <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/validation.html">
+  <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/legacy/legacy_agreement.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#232632">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261217" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261217" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261217">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261217" alt="" width="30" height="30">NeuroWeave</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="validation.html" aria-current="page">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <header class="title-block">
+    <a class="button" href="index.html">← Back to home</a>
+    <h1>Validation</h1>
+  </header>
+
+  <section class="content-section" id="approach">
+    <h2>Approach</h2>
+    <p>NeuroWeave is a Python port of the MATLAB code used to detect PSWEs in the published studies. A port can change results even when the method is the same, through different filters, ICA implementations and small fixes to the original scripts. Each validation study below reanalyses published data with NeuroWeave, compares it recording by recording with the original code, and checks whether the published findings still hold.</p>
+  </section>
+
+  <section class="content-section" id="studies">
+    <h2>Studies</h2>
+    <article class="paper">
+      <p class="paper-meta">Technical note · TUH and Bonn cohorts <span class="tag ok">Complete</span></p>
+      <h3>Comparison with legacy PSWE code</h3>
+      <p class="paper-authors">Replication of Serlin et al., <em>eBioMedicine</em> 2025</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">ρ = 0.91</span><span class="stat-label">agreement in time in PSWEs across 1,064 TUH EEGs (ICC 0.89)</span></div>
+        <div class="stat"><span class="stat-value">+5.7 pp</span><span class="stat-label">higher with NeuroWeave, explained by how event duration is counted</span></div>
+        <div class="stat"><span class="stat-value">0.83</span><span class="stat-label">AUC for drug-resistant vs drug-responsive in Bonn (MATLAB code: 0.75)</span></div>
+      </div>
+      <p>NeuroWeave and the original MATLAB code were run on the same recordings with the same settings. Every TUH finding reported as significant in the paper was reproduced in the same direction, and the external Bonn cohort reproduced the link to drug resistance and to outcome after epilepsy surgery. The remaining difference in time in PSWEs comes from duration counting and disappears when the MATLAB rule is applied.</p>
+      <p><a class="button" href="legacy-comparison.html">Read the full comparison →</a></p>
+    </article>
+    <p class="table-note after-papers">Further validation studies will be added here as they are completed.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Friedman Lab, Dalhousie University</p>
+  </div>
+</footer>
+</body>
+</html>

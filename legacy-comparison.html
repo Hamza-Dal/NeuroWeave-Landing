@@ -14,21 +14,21 @@
   <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/legacy/legacy_agreement.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#232632">
-  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261216" type="image/svg+xml">
-  <link rel="icon" href="assets/neuroweave-logo.png?v=20261216" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=20261216">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261217" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261217" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261217">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261216" alt="" width="30" height="30">NeuroWeave</a>
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261217" alt="" width="30" height="30">NeuroWeave</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="legacy-comparison.html" aria-current="page">Validation</a></li>
-        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="validation.html" aria-current="page">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>
@@ -37,7 +37,7 @@
 
 <main id="content">
   <header class="title-block">
-    <a class="button" href="index.html">← Back to home</a>
+    <a class="button" href="validation.html">← Back to validation</a>
     <h1>Comparison with legacy PSWE code</h1>
   </header>
 
@@ -106,7 +106,7 @@
     <h2>3. Results</h2>
     <h3>3.1 Agreement and source of the offset</h3>
     <figure class="figure">
-      <img src="assets/legacy/legacy_agreement.png?v=20261216" width="2600" height="840" loading="lazy" decoding="async" alt="Scatter plot, Bland-Altman plot and bias decomposition comparing NeuroWeave and legacy time in PSWEs">
+      <img src="assets/legacy/legacy_agreement.png?v=20261217" width="2600" height="840" loading="lazy" decoding="async" alt="Scatter plot, Bland-Altman plot and bias decomposition comparing NeuroWeave and legacy time in PSWEs">
       <figcaption><strong>Figure 1.</strong> (a) Time in PSWEs per recording, NeuroWeave vs legacy; dashed line is identity. (b) Bland-Altman plot: mean bias +5.7 pp, 95% limits of agreement −20.7 to +32.0 pp. The offset grows slightly with PSWE burden (slope 0.06), as expected from a fixed amount per event. (c) Mean (bars) and median (◆) difference from legacy after each legacy rule is applied in turn to NeuroWeave's own events. Rule B, the event-duration count, removes the offset.</figcaption>
     </figure>
     <div class="table-wrap"><table>
@@ -124,24 +124,24 @@
 
     <h3>3.2 Replication of the eBioMedicine TUH analyses</h3>
     <figure class="figure">
-      <img src="assets/legacy/ebio_fig1_replication.png?v=20261216" width="2421" height="1427" loading="lazy" decoding="async" alt="Relative band power, PSWE rate and time in PSWEs by group, legacy and NeuroWeave">
+      <img src="assets/legacy/ebio_fig1_replication.png?v=20261217" width="2421" height="1427" loading="lazy" decoding="async" alt="Relative band power, PSWE rate and time in PSWEs by group, legacy and NeuroWeave">
       <figcaption><strong>Figure 2.</strong> Replication of eBioMedicine Fig. 1a and 1c, legacy (top) and NeuroWeave (bottom). Higher theta and lower alpha in epilepsy, a higher PSWE rate in epilepsy than non-epilepsy, and longer time in PSWEs in both epilepsy groups than non-epilepsy are reproduced. Absolute band fractions differ because NeuroWeave uses different band edges (δ 1–4, θ 4–8, α 8–13, β 13–30, γ 30–45 Hz) and Welch settings, so the group contrasts are comparable but the levels are not.</figcaption>
     </figure>
     <figure class="figure">
-      <img src="assets/legacy/ebio_fig2_replication.png?v=20261216" width="2603" height="838" loading="lazy" decoding="async" alt="Per-channel FDR significance and seven-channel time and duration, legacy and NeuroWeave">
+      <img src="assets/legacy/ebio_fig2_replication.png?v=20261217" width="2603" height="838" loading="lazy" decoding="async" alt="Per-channel FDR significance and seven-channel time and duration, legacy and NeuroWeave">
       <figcaption><strong>Figure 3.</strong> Replication of eBioMedicine Fig. 2b–d. (Left) Per-channel time in PSWEs, verified epilepsy vs non-epilepsy, FDR-corrected across 19 channels. The paper reported seven channels (F7, F8, T3, T4, P3, P4, C4). The original results give six of them (T3 at q = 0.051). NeuroWeave gives all seven plus C3. (Middle, right) Time in PSWEs and mean PSWE duration over the seven channels, all epilepsy (n = 903) vs non-epilepsy (n = 161). Bars: mean ± SEM.</figcaption>
     </figure>
     <figure class="figure">
-      <img src="assets/legacy/ebio_fig3_replication.png?v=20261216" width="2604" height="1526" loading="lazy" decoding="async" alt="Seven-channel time in PSWEs by number of ASMs and by refractoriness, legacy and NeuroWeave">
+      <img src="assets/legacy/ebio_fig3_replication.png?v=20261217" width="2604" height="1526" loading="lazy" decoding="async" alt="Seven-channel time in PSWEs by number of ASMs and by refractoriness, legacy and NeuroWeave">
       <figcaption><strong>Figure 4.</strong> Replication of eBioMedicine Fig. 3a, 3c and 3d: seven-channel time in PSWEs by number of antiseizure medications and by refractoriness, and mean PSWE duration by refractoriness.</figcaption>
     </figure>
 
     <figure class="figure">
-      <img src="assets/legacy/ebio_topomaps.png?v=20261216" width="2195" height="1010" loading="lazy" decoding="async" alt="Scalp maps of median per-channel time in PSWEs by group, and epilepsy minus non-epilepsy difference maps, legacy and NeuroWeave">
+      <img src="assets/legacy/ebio_topomaps.png?v=20261217" width="2195" height="1010" loading="lazy" decoding="async" alt="Scalp maps of median per-channel time in PSWEs by group, and epilepsy minus non-epilepsy difference maps, legacy and NeuroWeave">
       <figcaption><strong>Figure 5.</strong> Scalp distribution of time in PSWEs. The paper's Fig. 2a shows maps for six individual patients; here the same measure is summarised by group. (Left three columns) Median per-channel time in PSWEs, on one colour scale for both implementations. (Right) Difference in medians between verified epilepsy and non-epilepsy; white dots mark channels significant after FDR correction. Both implementations show the same pattern: most slowing over the anterior temporal (F7, F8) and central-parietal regions, with the largest group difference over the right anterior temporal region. NeuroWeave values are higher everywhere, and its group differences are larger (2.9–11.8 pp vs 2.1–9.2 pp). T3/T4/T5/T6 are plotted at T7/T8/P7/P8.</figcaption>
     </figure>
     <figure class="figure">
-      <img src="assets/legacy/ebio_fig1d_distribution.png?v=20261216" width="2597" height="836" loading="lazy" decoding="async" alt="PSWEs per minute against time in PSWEs for legacy and NeuroWeave, and histograms of time in PSWEs">
+      <img src="assets/legacy/ebio_fig1d_distribution.png?v=20261217" width="2597" height="836" loading="lazy" decoding="async" alt="PSWEs per minute against time in PSWEs for legacy and NeuroWeave, and histograms of time in PSWEs">
       <figcaption><strong>Figure 6.</strong> Replication of eBioMedicine Fig. 1d and the distribution of time in PSWEs. (Left, middle) PSWE rate rises with time in PSWEs, peaks at about 55%, and then falls as events merge into longer ones. Both implementations show this arch. (Right) NeuroWeave has fewer recordings with no PSWEs (10 vs 63) and more at 97.5% or above (80 vs 38). The first follows from the channel threshold: a run of four slow windows covers 5 s of EEG and counts in NeuroWeave, but not in the legacy code, which requires five windows. The second follows from the duration count and from the legacy 99% cap on persistent slowing.</figcaption>
     </figure>
     <div class="table-wrap"><table>
@@ -180,18 +180,18 @@
     <h3>3.3 External validation (Bonn)</h3>
     <p>We used the patients of the published validation: 44 adults with drug-resistant epilepsy (DRE) and 50 with drug-responsive epilepsy. One drug-responsive recording (16.7 h) was excluded as a duration outlier. Legacy values are shown for the same 94 patients; with all 51 drug-responsive patients they reproduce the published values exactly.</p>
     <figure class="figure">
-      <img src="assets/legacy/bonn_fig4_replication.png?v=20261216" width="3001" height="921" loading="lazy" decoding="async" alt="Seven-channel time in PSWEs and mean duration by drug response, ROC curves and Engel outcome, legacy and NeuroWeave">
+      <img src="assets/legacy/bonn_fig4_replication.png?v=20261217" width="3001" height="921" loading="lazy" decoding="async" alt="Seven-channel time in PSWEs and mean duration by drug response, ROC curves and Engel outcome, legacy and NeuroWeave">
       <figcaption><strong>Figure 7.</strong> Replication of eBioMedicine Fig. 4 (University Hospital Bonn). (a, b) Seven-channel time in PSWEs and mean PSWE duration were longer in DRE than in drug-responsive patients with both implementations (p &lt; 0.0001). (c) Discrimination was higher with NeuroWeave: AUC 0.828 vs 0.749 for time in PSWEs and 0.869 vs 0.832 for mean duration. (d) Time in PSWEs was longer in patients who were not seizure-free (Engel IB–IV) 12 months after surgery (legacy p = 0.035, NeuroWeave p = 0.008). The paper compared 24 Engel IA with 13 Engel IB–IV patients after unilobar resection. The archived clinical data does not record which resections were unilobar, so all 37 patients with a recorded Engel class are used here (26 vs 11).</figcaption>
     </figure>
     <figure class="figure narrow">
-      <img src="assets/legacy/bonn_topomaps.png?v=20261216" width="1697" height="1204" loading="lazy" decoding="async" alt="Scalp maps of median time in PSWEs for drug-responsive and DRE patients, and their difference, legacy and NeuroWeave">
+      <img src="assets/legacy/bonn_topomaps.png?v=20261217" width="1697" height="1204" loading="lazy" decoding="async" alt="Scalp maps of median time in PSWEs for drug-responsive and DRE patients, and their difference, legacy and NeuroWeave">
       <figcaption><strong>Figure 8.</strong> Scalp distribution of time in PSWEs in the Bonn cohort. Time in PSWEs is longer in DRE over the whole scalp with both implementations, and all 19 channels differ after FDR correction. NeuroWeave gives lower values than the legacy code in drug-responsive patients (median of the seven channels 13.9% vs 29.0%) and higher values in DRE (72.0% vs 64.5%), which widens the group difference. Each median column has its own colour scale, shared by both implementations; the difference scale spans the mean ± 2 SD of all channel differences. White dots: channels significant after FDR correction (Mann-Whitney U).</figcaption>
     </figure>
     <h3>3.4 Exploratory analysis: widespread PSWEs</h3>
     <p>Serlin et al. grouped patients by time in PSWEs (Fig. 3e–f). NeuroWeave records each event's duration, frequency and channels, so we asked instead whether the events themselves fall into types. Each TUH event from the 903 patients with epilepsy was described by its duration, MPF, number of active channels, the scalp regions involved and its laterality, and the events were clustered without clinical information (UMAP and HDBSCAN). Bonn events were then assigned to the TUH clusters, so Bonn did not shape them. Full methods will be described in a separate note.</p>
     <p>Most events (82%) formed one continuous group of longer events spanning several regions (median 10 s, 27% of channels). The rest were short events on two channels. Refractory patients spent more time in widespread PSWEs than drug-responsive patients in TUH (median 59.8% vs 37.8%, p = 0.003, FDR-adjusted p = 0.010; AUC 0.59). The same held in Bonn for DRE (75.6% vs 21.1%, p &lt; 0.0001; AUC 0.81) and for patients not seizure-free after surgery (89.0% vs 68.7%, p = 0.003; AUC 0.81, compared with 0.78 for seven-channel time). After FDR correction, none of the two-channel types was more common in refractory patients.</p>
     <figure class="figure">
-      <img src="assets/legacy/widespread_pswe.png?v=20261216" width="2602" height="917" loading="lazy" decoding="async" alt="UMAP of TUH PSWE events showing a large widespread group and small two-channel groups, and time in widespread PSWEs by drug response in TUH and Bonn">
+      <img src="assets/legacy/widespread_pswe.png?v=20261217" width="2602" height="917" loading="lazy" decoding="async" alt="UMAP of TUH PSWE events showing a large widespread group and small two-channel groups, and time in widespread PSWEs by drug response in TUH and Bonn">
       <figcaption><strong>Figure 9.</strong> PSWE event types. (a) TUH events (random subset) in the UMAP projection, coloured by cluster. (b, c) Time in widespread PSWEs by drug response in TUH and Bonn (Mann–Whitney U test).</figcaption>
     </figure>
   </section>
@@ -229,8 +229,8 @@
       <ul class="footer-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="legacy-comparison.html">Validation</a></li>
-        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>

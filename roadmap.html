@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroWeave: Roadmap</title>
+  <meta name="description" content="Features planned or under consideration for NeuroWeave.">
+  <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/roadmap.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroWeave">
+  <meta property="og:title" content="NeuroWeave: Roadmap">
+  <meta property="og:description" content="Features planned or under consideration for NeuroWeave.">
+  <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/roadmap.html">
+  <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/neuroweave-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#232632">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261217" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261217" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261217">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261217" alt="" width="30" height="30">NeuroWeave</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <header class="title-block">
+    <a class="button" href="index.html">← Back to home</a>
+    <h1>Roadmap</h1>
+  </header>
+
+  <section class="content-section" id="planned">
+    <h2>Planned and under consideration</h2>
+    <p>None of these is available yet, and clinical use of any of them will need validation first. Priorities may change as the project develops.</p>
+    <h3>Detection</h3>
+    <ul class="roadmap-list">
+      <li><strong>ECoG analysis</strong>PSWE detection for intracranial recordings, defined against the legacy ECoG workflow.</li>
+      <li><strong>Live detection</strong>PSWE analysis while the EEG is being recorded, tested first by streaming existing recordings in successive windows.</li>
+      <li><strong>Paroxysm scanner</strong>An MPF-based search for paroxysmal events beyond the slow-wave range, sweeping frequency bands and minimum durations.</li>
+      <li><strong>Artifact-associated event filtering</strong>Optional removal of high-amplitude and eye-opening-associated slow events.</li>
+    </ul>
+    <h3>Analysis and data</h3>
+    <ul class="roadmap-list">
+      <li><strong>Preprocessing universe selector</strong>Run a dataset through a set of preprocessing alternatives (filters, line-noise removal, reference, ICA algorithm and threshold) and choose the pipeline that best balances noise reduction against rejected data.</li>
+      <li><strong>PSWE event explorer</strong>Inspect detected PSWEs with synchronized EEG, MPF and scalp maps, and compute event-level features.</li>
+      <li><strong>Remote datasets</strong>Stage recordings from OpenNeuro, the TUH EEG Corpus and the Harvard/BDSP archive for batch analysis.</li>
+    </ul>
+    <h3>Clinical research</h3>
+    <ul class="roadmap-list">
+      <li><strong>Clinical reports</strong>Clinician-reviewed patient reports for deployment settings such as rural Zambia.</li>
+      <li><strong>Automated EEG interpretation</strong>A separate, clinician-in-the-loop extension.</li>
+    </ul>
+    <h3>Distribution</h3>
+    <ul class="roadmap-list">
+      <li><strong>Installers and packages</strong>A Windows installer and a Python package (PyPI).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="validation.html">Validation</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Friedman Lab, Dalhousie University</p>
+  </div>
+</footer>
+</body>
+</html>
