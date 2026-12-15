@@ -14,19 +14,19 @@
   <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/neuroweave-logo.png">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#232632">
-  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261215" type="image/svg+xml">
-  <link rel="icon" href="assets/neuroweave-logo.png?v=20261215" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=20261215">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261216" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261216" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261216">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261215" alt="" width="30" height="30">NeuroWeave</a>
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261216" alt="" width="30" height="30">NeuroWeave</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="pswe.html">PSWEs &amp; publications</a></li>
+        <li><a href="publications.html">Publications</a></li>
         <li><a href="legacy-comparison.html">Validation</a></li>
         <li><a href="index.html#roadmap">Roadmap</a></li>
         <li><a href="about.html">About</a></li>
@@ -38,97 +38,111 @@
 <main id="content">
   <section class="hero">
     <div class="hero-lockup">
-      <img class="hero-logo" src="assets/neuroweave-logo.svg?v=20261215" alt="NeuroWeave logo" width="116" height="116">
+      <img class="hero-logo" src="assets/neuroweave-logo.svg?v=20261216" alt="NeuroWeave logo" width="116" height="116">
       <h1>NeuroWeave</h1>
     </div>
     <p class="lead">An EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs).</p>
+    <ul class="hero-facts" aria-label="Key facts">
+      <li>Python, built on MNE</li>
+      <li>Runs on your own computer</li>
+      <li>In development</li>
+    </ul>
     <div class="hero-actions">
       <a class="button primary" href="legacy-comparison.html">See the validation</a>
-      <a class="button" href="pswe.html">PSWEs &amp; publications</a>
+      <a class="button" href="publications.html">Publications</a>
     </div>
   </section>
 
+  <section class="highlights" aria-labelledby="highlights-title">
+    <h2 id="highlights-title" class="section-label">Validated against the published method</h2>
+    <div class="stats">
+      <div class="stat"><span class="stat-value">1,064</span><span class="stat-label">TUH EEGs reanalysed with NeuroWeave and the original MATLAB code</span></div>
+      <div class="stat"><span class="stat-value">ρ = 0.91</span><span class="stat-label">agreement in time in PSWEs between the two implementations</span></div>
+      <div class="stat"><span class="stat-value">0.83</span><span class="stat-label">AUC separating drug-resistant from drug-responsive patients in the Bonn cohort (MATLAB code: 0.75)</span></div>
+    </div>
+    <p class="highlights-link"><a href="legacy-comparison.html">Read the full comparison →</a></p>
+  </section>
 
   <section class="content-section" id="pswe">
     <h2>What are paroxysmal slow wave events?</h2>
-    <p>Paroxysmal slow wave events (PSWEs) are transient periods of low-frequency cortical activity observed in animal models and people with epilepsy. They are detected automatically from electroencephalography (EEG) when the median power frequency (MPF) remains within the 1–6 Hz range for at least five seconds.</p>
+    <div class="split">
+      <div>
+        <p>Paroxysmal slow wave events (PSWEs) are transient periods of low-frequency cortical activity observed in animal models and people with epilepsy. They are detected automatically from the EEG, so they can be measured the same way in every recording without visual review.</p>
+        <p>PSWEs are a promising diagnostic and prognostic biomarker of epilepsy, under investigation in research studies. <a href="publications.html">Publications →</a></p>
+      </div>
+      <div>
+        <h3>How they are detected</h3>
+        <ol class="steps">
+          <li>Each channel is split into 2 s windows that advance in 1 s steps.</li>
+          <li>The median power frequency (MPF) of each window is computed.</li>
+          <li>A channel event is a run of windows with MPF between 1 and 6 Hz lasting at least 5 s.</li>
+          <li>A PSWE is a period in which at least two channels have such an event at the same time.</li>
+        </ol>
+      </div>
+    </div>
     <figure class="figure medium">
-      <img src="assets/pswe-detection.png?v=20261215" alt="Example of paroxysmal slow wave event detection" width="942" height="546">
+      <img src="assets/pswe-detection.png?v=20261216" alt="Example of paroxysmal slow wave event detection" width="942" height="546" loading="lazy" decoding="async">
       <figcaption>A. Representative trace from the C4-electrode; shaded regions mark individual PSWEs.<br>B. MPF over time; PSWEs are detected at 1–6 Hz for at least 5 seconds.<br>C. Voltage, MPF, and spectrograms for three example PSWEs.</figcaption>
     </figure>
-    <p>PSWEs are a promising diagnostic and prognostic biomarker of epilepsy, under investigation in research studies.</p>
-    <p><a href="pswe.html">How PSWEs are detected →</a> &nbsp; <a href="legacy-comparison.html">Comparison with legacy PSWE code →</a></p>
-  </section>
-
-  <section class="content-section" id="publications">
-    <h2>Research</h2>
-    <p>PSWEs have been studied in five peer-reviewed publications, covering diagnosis after a first seizure, drug-resistant epilepsy, posttraumatic epilepsy, epilepsy care in rural Zambia and the link to deep seizure networks.</p>
-    <p><a class="button" href="pswe.html">PSWEs and publications →</a></p>
   </section>
 
   <section class="features-section" id="features">
     <h2>Features</h2>
-    <div class="feature-grid">
-      <section class="feature">
-        <h3>1. Import</h3>
+    <p class="section-intro">From raw recordings to event-level results, in one application. Analysis runs locally, so recordings stay on your computer.</p>
+    <div class="card-grid">
+      <section class="card">
+        <span class="card-step">1</span>
+        <h3>Import</h3>
         <ul><li>Import a broad range of EEG recording formats.</li><li>Discover recordings recursively within local folders.</li><li>Built-in access to OpenNeuro datasets.</li></ul>
       </section>
-      <section class="feature">
-        <h3>2. Preprocessing</h3>
-        <p>Configurable and reproducible preprocessing workflows for individual recordings or complete datasets.</p>
-        <ul><li>Configure modular preprocessing steps from the NeuroWeave interface.</li><li>Apply channel selection, rereferencing, filtering, artifact rejection, ICA, and baseline correction.</li><li>Batch analysis with checkpoints to continue if the analysis was interrupted at any point.</li></ul>
+      <section class="card">
+        <span class="card-step">2</span>
+        <h3>Preprocessing</h3>
+        <ul><li>Configure modular, reproducible preprocessing steps for single recordings or whole datasets.</li><li>Channel selection, rereferencing, filtering, artifact rejection, ICA and baseline correction.</li><li>Batch analysis with checkpoints, so an interrupted run resumes where it stopped.</li></ul>
       </section>
-      <section class="feature">
-        <h3>3. Analysis</h3>
-        <p>Displays analysis results in a completely local Streamlit app.</p>
-        <ul><li>Rapid PSWE and PSD analysis (~5 seconds without ICA for a 19-channel, 20-minute recording).</li><li>Visualize PSWE results, including the topographic distribution of PSWE features both globally and for individual events.</li></ul>
+      <section class="card">
+        <span class="card-step">3</span>
+        <h3>Analysis</h3>
+        <ul><li>Rapid PSWE and PSD analysis (~5 s without ICA for a 19-channel, 20-minute recording).</li><li>Results shown in a local Streamlit app.</li><li>Topographic maps of PSWE features, for the whole recording and for individual events.</li></ul>
       </section>
-      <section class="feature">
-        <h3>4. Export</h3>
-        <ul><li>Generate consolidated reports containing recording-level and event-level PSWE features.</li><li>Batch convert preprocessed or original recording data.</li><li>Save individual PSWE epoch waveforms as JSON files.</li><li>Export median power frequency arrays.</li></ul>
+      <section class="card">
+        <span class="card-step">4</span>
+        <h3>Export</h3>
+        <ul><li>Consolidated reports with recording-level and event-level PSWE features.</li><li>Batch conversion of preprocessed or original recordings.</li><li>PSWE epoch waveforms as JSON and median power frequency arrays.</li></ul>
       </section>
     </div>
   </section>
 
   <section class="content-section" id="roadmap">
-    <h2>Upcoming updates</h2>
+    <h2>Roadmap</h2>
     <p>Planned or under consideration. None of these is available yet, and clinical use of any of them will need validation first.</p>
-    <ul>
-      <li><strong>ECoG analysis:</strong> PSWE detection for intracranial recordings, defined against the legacy ECoG workflow.</li>
-      <li><strong>Live detection:</strong> PSWE analysis while the EEG is being recorded. This will be tested first by streaming existing recordings in successive windows to simulate acquisition.</li>
-      <li><strong>Paroxysm scanner:</strong> an MPF-based search for paroxysmal events beyond the slow-wave range, sweeping wide ranges of frequency bands and minimum durations.</li>
-      <li><strong>Preprocessing universe selector:</strong> run a dataset through a defined set of preprocessing alternatives (filters, line-noise removal, reference, ICA algorithm and threshold) and choose the pipeline that best balances noise reduction against rejected data.</li>
-      <li><strong>PSWE event explorer:</strong> inspect detected PSWEs with synchronized EEG, MPF and scalp maps, and compute event-level features.</li>
-      <li><strong>Remote datasets:</strong> staging recordings from OpenNeuro, the TUH EEG Corpus and the Harvard/BDSP archive for batch analysis.</li>
-      <li><strong>Artifact-associated event filtering:</strong> optional removal of high-amplitude and eye-opening-associated slow events.</li>
-      <li><strong>Clinical reports:</strong> clinician-reviewed patient reports for deployment settings such as rural Zambia.</li>
-      <li><strong>Automated EEG interpretation:</strong> a separate, clinician-in-the-loop extension.</li>
-      <li><strong>Distribution:</strong> a Windows installer and a Python package (PyPI).</li>
+    <ul class="roadmap-list">
+      <li><strong>ECoG analysis</strong>PSWE detection for intracranial recordings, defined against the legacy ECoG workflow.</li>
+      <li><strong>Live detection</strong>PSWE analysis while the EEG is being recorded, tested first by streaming existing recordings in successive windows.</li>
+      <li><strong>Paroxysm scanner</strong>An MPF-based search for paroxysmal events beyond the slow-wave range, sweeping frequency bands and minimum durations.</li>
+      <li><strong>Preprocessing universe selector</strong>Run a dataset through a set of preprocessing alternatives and choose the pipeline that best balances noise reduction against rejected data.</li>
+      <li><strong>PSWE event explorer</strong>Inspect detected PSWEs with synchronized EEG, MPF and scalp maps, and compute event-level features.</li>
+      <li><strong>Remote datasets</strong>Stage recordings from OpenNeuro, the TUH EEG Corpus and the Harvard/BDSP archive for batch analysis.</li>
+      <li><strong>Artifact-associated event filtering</strong>Optional removal of high-amplitude and eye-opening-associated slow events.</li>
+      <li><strong>Clinical reports</strong>Clinician-reviewed patient reports for deployment settings such as rural Zambia.</li>
+      <li><strong>Automated EEG interpretation</strong>A separate, clinician-in-the-loop extension.</li>
+      <li><strong>Distribution</strong>A Windows installer and a Python package (PyPI).</li>
     </ul>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <h2>NeuroWeave</h2>
-        <p>An EEG analysis workbench for detecting paroxysmal slow wave events. Pre-release.</p>
-        <p>Friedman Lab, Dalhousie University, Canada. <a href="about.html">About and contact →</a></p>
-      </div>
-      <div>
-        <h2>Site</h2>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="pswe.html">PSWEs &amp; publications</a></li>
-          <li><a href="legacy-comparison.html">Validation</a></li>
-          <li><a href="index.html#roadmap">Roadmap</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="legal">© 2026 Hamza Imtiaz.</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="legacy-comparison.html">Validation</a></li>
+        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Friedman Lab, Dalhousie University</p>
   </div>
 </footer>
 </body>
