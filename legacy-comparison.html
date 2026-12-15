@@ -29,9 +29,10 @@
     .content-section > p, .content-section > ul, .content-section > ol { max-width: 980px; }
     .abstract p { color: var(--text); }
     .abstract strong { color: var(--link); }
-    .figure { margin: 26px 0 26px; }
-    .figure img { display: block; width: 100%; height: auto; padding: 10px; background: #fff; border: 1px solid var(--border); }
-    .figure figcaption { margin-top: 12px; color: var(--muted); font-size: .95rem; line-height: 1.55; max-width: 1040px; }
+    .figure { margin: 30px auto; }
+    .figure img { display: block; width: 100%; height: auto; margin: 0 auto; padding: 10px; background: #fff; border: 1px solid var(--border); }
+    .figure.narrow img { width: min(820px, 100%); }
+    .figure figcaption { max-width: 980px; margin: 14px auto 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
     .refs { font-size: .92rem; color: var(--muted); }
     .pending { margin: 26px 0; padding: 36px 24px; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 12px, rgba(255,255,255,.06) 12px 24px); border: 1px dashed rgba(199, 207, 229, .5); }
     .pending strong { display: block; color: var(--text); font-size: 1.1rem; margin-bottom: 6px; }
@@ -152,7 +153,7 @@
 
     <figure class="figure">
       <img src="assets/legacy/ebio_topomaps.png" alt="Scalp maps of median per-channel time in PSWEs by group, and epilepsy minus non-epilepsy difference maps, legacy and NeuroWeave">
-      <figcaption><strong>Figure 5.</strong> Scalp distribution of time in PSWEs. The paper's Fig. 2a shows maps for six individual patients; here the same measure is summarised by group. (Left three columns) Median per-channel time in PSWEs, on one colour scale for both implementations. (Right) Difference in medians between verified epilepsy and non-epilepsy; white dots mark channels significant after FDR correction. Both implementations show the same pattern: most slowing over the anterior temporal (F7, F8) and central-parietal regions, with the largest group difference over the right anterior temporal region. NeuroWeave values are higher everywhere, and its group differences are larger (2.9–11.8 pp vs 2.1–9.2 pp).</figcaption>
+      <figcaption><strong>Figure 5.</strong> Scalp distribution of time in PSWEs. The paper's Fig. 2a shows maps for six individual patients; here the same measure is summarised by group. (Left three columns) Median per-channel time in PSWEs, on one colour scale for both implementations. (Right) Difference in medians between verified epilepsy and non-epilepsy; white dots mark channels significant after FDR correction. Both implementations show the same pattern: most slowing over the anterior temporal (F7, F8) and central-parietal regions, with the largest group difference over the right anterior temporal region. NeuroWeave values are higher everywhere, and its group differences are larger (2.9–11.8 pp vs 2.1–9.2 pp). T3/T4/T5/T6 are plotted at T7/T8/P7/P8.</figcaption>
     </figure>
     <figure class="figure">
       <img src="assets/legacy/ebio_fig1d_distribution.png" alt="PSWEs per minute against time in PSWEs for legacy and NeuroWeave, and histograms of time in PSWEs">
@@ -197,9 +198,9 @@
       <img src="assets/legacy/bonn_fig4_replication.png" alt="Seven-channel time in PSWEs and mean duration by drug response, ROC curves and Engel outcome, legacy and NeuroWeave">
       <figcaption><strong>Figure 7.</strong> Replication of eBioMedicine Fig. 4 (University Hospital Bonn). (a, b) Seven-channel time in PSWEs and mean PSWE duration were longer in DRE than in drug-responsive patients with both implementations (p &lt; 0.0001). (c) Discrimination was higher with NeuroWeave: AUC 0.828 vs 0.749 for time in PSWEs and 0.869 vs 0.832 for mean duration. (d) Time in PSWEs was longer in patients who were not seizure-free (Engel IB–IV) 12 months after surgery (legacy p = 0.035, NeuroWeave p = 0.008). The paper compared 24 Engel IA with 13 Engel IB–IV patients after unilobar resection. The archived clinical data does not record which resections were unilobar, so all 37 patients with a recorded Engel class are used here (26 vs 11).</figcaption>
     </figure>
-    <figure class="figure">
+    <figure class="figure narrow">
       <img src="assets/legacy/bonn_topomaps.png" alt="Scalp maps of median time in PSWEs for drug-responsive and DRE patients, and their difference, legacy and NeuroWeave">
-      <figcaption><strong>Figure 8.</strong> Scalp distribution of time in PSWEs in the Bonn cohort. Time in PSWEs is longer in DRE over the whole scalp with both implementations, and all 19 channels differ after FDR correction. NeuroWeave gives lower values than the legacy code in drug-responsive patients (median of the seven channels 13.9% vs 29.0%) and higher values in DRE (72.0% vs 64.5%), which widens the group difference.</figcaption>
+      <figcaption><strong>Figure 8.</strong> Scalp distribution of time in PSWEs in the Bonn cohort. Time in PSWEs is longer in DRE over the whole scalp with both implementations, and all 19 channels differ after FDR correction. NeuroWeave gives lower values than the legacy code in drug-responsive patients (median of the seven channels 13.9% vs 29.0%) and higher values in DRE (72.0% vs 64.5%), which widens the group difference. Each median column has its own colour scale, shared by both implementations; the difference scale spans the mean ± 2 SD of all channel differences. White dots: channels significant after FDR correction (Mann-Whitney U).</figcaption>
     </figure>
     <h3>3.4 Exploratory analysis: widespread PSWEs</h3>
     <p>Serlin et al. grouped patients by time in PSWEs (Fig. 3e–f). NeuroWeave records each event's duration, frequency and channels, so we asked instead whether the events themselves fall into types. Each TUH event from the 903 patients with epilepsy was described by its duration, MPF, number of active channels, the scalp regions involved and its laterality, and the events were clustered without clinical information (UMAP and HDBSCAN). Bonn events were then assigned to the TUH clusters, so Bonn did not shape them. Full methods will be described in a separate note.</p>
