@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroWeave: PSWEs and publications</title>
+  <meta name="description" content="What paroxysmal slow wave events (PSWEs) are, how they are detected, and the published studies of PSWEs as an EEG biomarker of epilepsy.">
+  <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/pswe.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NeuroWeave">
+  <meta property="og:title" content="NeuroWeave: PSWEs and publications">
+  <meta property="og:description" content="What paroxysmal slow wave events (PSWEs) are, how they are detected, and the published studies of PSWEs as an EEG biomarker of epilepsy.">
+  <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/pswe.html">
+  <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/pswe-detection.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#232632">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261215" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261215" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261215">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261215" alt="" width="30" height="30">NeuroWeave</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pswe.html" aria-current="page">PSWEs &amp; publications</a></li>
+        <li><a href="legacy-comparison.html">Validation</a></li>
+        <li><a href="index.html#roadmap">Roadmap</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <header class="title-block">
+    <a class="button" href="index.html">← Back to home</a>
+    <h1>PSWEs and publications</h1>
+  </header>
+
+  <section class="content-section" id="pswe">
+    <h2>What are paroxysmal slow wave events?</h2>
+    <p>Paroxysmal slow wave events (PSWEs) are transient periods of low-frequency cortical activity observed in animal models and people with epilepsy. They are detected automatically from the EEG, so they can be measured the same way in every recording without visual review.</p>
+    <h3>How they are detected</h3>
+    <ol>
+      <li>Each channel is split into 2 s windows that advance in 1 s steps.</li>
+      <li>The median power frequency (MPF) of each window is computed.</li>
+      <li>A channel event is a run of windows with MPF between 1 and 6 Hz that lasts at least 5 s.</li>
+      <li>A PSWE is a period in which at least two channels have such an event at the same time.</li>
+    </ol>
+    <p>The main outcome is <strong>time in PSWEs</strong>: the percentage of the recording covered by PSWEs. NeuroWeave also reports the number, duration, MPF and scalp distribution of each event.</p>
+    <figure class="figure medium">
+      <img src="assets/pswe-detection.png?v=20261215" alt="Example of paroxysmal slow wave event detection" width="942" height="546" loading="lazy" decoding="async">
+      <figcaption>A. Representative trace from the C4-electrode; shaded regions mark individual PSWEs.<br>B. MPF over time; PSWEs are detected at 1–6 Hz for at least 5 seconds.<br>C. Voltage, MPF, and spectrograms for three example PSWEs.</figcaption>
+    </figure>
+  </section>
+
+  <section class="content-section" id="publications">
+    <h2>Publications</h2>
+    <p>Peer-reviewed studies of PSWEs, newest first. Summaries are our own; see each article for full methods and results.</p>
+
+    <article class="paper">
+      <p class="paper-meta">2026 · <em>Epilepsia</em> 67(9):4787–4802 <span class="tag ok">Open access</span></p>
+      <h3>Paroxysmal slow waves mark ictal networks</h3>
+      <p class="paper-authors">Boyer-Aymé FJM, Imtiaz H, et al. · <a href="https://doi.org/10.1002/epi.70333">doi:10.1002/epi.70333</a></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">137</span><span class="stat-label">seizures from 18 patients with scalp EEG</span></div>
+        <div class="stat"><span class="stat-value">3</span><span class="stat-label">recording levels: intracerebral, epidural and scalp</span></div>
+        <div class="stat"><span class="stat-value">Rat + human</span><span class="stat-label">temporal lobe epilepsy</span></div>
+      </div>
+      <p>In a rat model of temporal lobe epilepsy and in patients undergoing video-EEG monitoring, PSWEs arose mainly in temporo-frontal networks and became more frequent before and during seizures. Surface PSWEs tracked deep hippocampal discharges and responded to drugs that change GABAergic inhibition, so they may reveal deep epileptic activity that the scalp EEG does not otherwise show.</p>
+    </article>
+
+    <article class="paper">
+      <p class="paper-meta">2026 · <em>Neurocritical Care</em> 44(1):50–55</p>
+      <h3>Paroxysmal cortical slowing predicts posttraumatic epilepsy after severe traumatic brain injury</h3>
+      <p class="paper-authors">Serlin Y, Imtiaz H, et al. · <a href="https://doi.org/10.1007/s12028-025-02282-5">doi:10.1007/s12028-025-02282-5</a></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">45</span><span class="stat-label">patients with severe TBI, 17 of whom developed epilepsy</span></div>
+        <div class="stat"><span class="stat-value">0.87</span><span class="stat-label">AUC for predicting posttraumatic epilepsy (0.83 cross-validated)</span></div>
+        <div class="stat"><span class="stat-value">5.88</span><span class="stat-label">odds ratio for epilepsy with lower PSWE frequency</span></div>
+      </div>
+      <p>On the first EEG after severe traumatic brain injury, patients who later developed epilepsy spent more time in PSWEs, and their PSWEs were slower. Time in PSWEs, PSWE frequency and hemicraniectomy together predicted posttraumatic epilepsy. More time in PSWEs was also linked to severe disability up to 12 months after injury.</p>
+    </article>
+
+    <article class="paper">
+      <p class="paper-meta">2025 · <em>Epilepsia</em> 66(12):4869–4880 <span class="tag ok">Open access</span></p>
+      <h3>Paroxysmal slow wave events as a diagnostic biomarker for epilepsy: Lessons from rural Zambia</h3>
+      <p class="paper-authors">Malunga A, Lash S, et al. · <a href="https://doi.org/10.1111/epi.18598">doi:10.1111/epi.18598</a></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">259</span><span class="stat-label">patients: 127 in rural Zambia, 132 in Bonn</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">of patients with epilepsy had PSWEs</span></div>
+        <div class="stat"><span class="stat-value">0.70</span><span class="stat-label">AUC of PSWE source localisation for a lesion on CT</span></div>
+      </div>
+      <p>PSWEs were found in every patient with epilepsy at a rural health centre in Zambia. Their timing and distribution tracked disease severity and resembled those of drug-resistant patients in Bonn, and EEGs reported as abnormal had more time in PSWEs. Automated PSWE analysis could help diagnose epilepsy and select patients for brain imaging where EEG expertise is scarce.</p>
+    </article>
+
+    <article class="paper">
+      <p class="paper-meta">2025 · <em>eBioMedicine</em> 116:105780 <span class="tag ok">Open access</span></p>
+      <h3>Paroxysmal cortical slowing linked to drug-resistant epilepsy</h3>
+      <p class="paper-authors">Serlin Y, Imtiaz H, et al. · <a href="https://doi.org/10.1016/j.ebiom.2025.105780">doi:10.1016/j.ebiom.2025.105780</a> · <a href="legacy-comparison.html">NeuroWeave replication →</a></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">1,159</span><span class="stat-label">EEGs in two independent cohorts (TUH and Bonn)</span></div>
+        <div class="stat"><span class="stat-value">0.83</span><span class="stat-label">AUC separating drug-resistant from drug-responsive patients</span></div>
+        <div class="stat"><span class="stat-value">5.14</span><span class="stat-label">odds ratio for drug resistance above the PSWE cutoff</span></div>
+      </div>
+      <p>In 1,064 recordings from the Temple University Hospital EEG corpus, time in PSWEs was longer in epilepsy than in people without it, especially in focal and temporal lobe epilepsy, and longest in drug-resistant patients. An independent Bonn cohort confirmed the link to drug resistance, and longer time in PSWEs before surgery was associated with a worse surgical outcome.</p>
+    </article>
+
+    <article class="paper">
+      <p class="paper-meta">2022 · <em>Epilepsia</em> 63(1):190–198 <span class="tag ok">Open access</span></p>
+      <h3>Paroxysmal slow wave events predict epilepsy following a first seizure</h3>
+      <p class="paper-authors">Zelig D, et al. · <a href="https://doi.org/10.1111/epi.17110">doi:10.1111/epi.17110</a></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">70</span><span class="stat-label">patients after a first seizure, plus 30 healthy controls</span></div>
+        <div class="stat"><span class="stat-value">40%</span><span class="stat-label">had another seizure and were diagnosed with epilepsy</span></div>
+        <div class="stat"><span class="stat-value">82%</span><span class="stat-label">predictive value when the EEG was recorded within 72 h</span></div>
+      </div>
+      <p>Patients seen in the emergency department after a first seizure were followed for at least 18 months. Those later diagnosed with epilepsy had more PSWEs on their first interictal EEG, and recording the EEG within 72 hours of the seizure made PSWEs more likely to be detected and more predictive.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>NeuroWeave</h2>
+        <p>An EEG analysis workbench for detecting paroxysmal slow wave events. Pre-release.</p>
+        <p>Friedman Lab, Dalhousie University, Canada. <a href="about.html">About and contact →</a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pswe.html">PSWEs &amp; publications</a></li>
+          <li><a href="legacy-comparison.html">Validation</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Hamza Imtiaz.</p>
+  </div>
+</footer>
+</body>
+</html>

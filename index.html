@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NeuroWeave: EEG analysis for paroxysmal slow wave events</title>
-  <meta name="description" content="NeuroWeave is an EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs). For research use only.">
+  <meta name="description" content="NeuroWeave is an EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs).">
   <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuroWeave">
   <meta property="og:title" content="NeuroWeave: EEG analysis for paroxysmal slow wave events">
-  <meta property="og:description" content="An EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs). For research use only.">
+  <meta property="og:description" content="An EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs).">
   <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/">
   <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/neuroweave-logo.png">
   <meta name="twitter:card" content="summary">
@@ -26,10 +26,10 @@
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="pswe.html">PSWEs &amp; publications</a></li>
         <li><a href="legacy-comparison.html">Validation</a></li>
         <li><a href="index.html#roadmap">Roadmap</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="about.html">About</a></li>
       </ul>
     </nav>
   </div>
@@ -44,11 +44,10 @@
     <p class="lead">An EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs).</p>
     <div class="hero-actions">
       <a class="button primary" href="legacy-comparison.html">See the validation</a>
-      <a class="button" href="#publications">Related publications</a>
+      <a class="button" href="pswe.html">PSWEs &amp; publications</a>
     </div>
   </section>
 
-  <p class="notice" role="note"><span><strong>For research use only.</strong> NeuroWeave is not a medical device. It has not been cleared or approved by Health Canada, the FDA or any other regulator, and must not be used for clinical diagnosis or treatment decisions.</span></p>
 
   <section class="content-section" id="pswe">
     <h2>What are paroxysmal slow wave events?</h2>
@@ -58,18 +57,13 @@
       <figcaption>A. Representative trace from the C4-electrode; shaded regions mark individual PSWEs.<br>B. MPF over time; PSWEs are detected at 1–6 Hz for at least 5 seconds.<br>C. Voltage, MPF, and spectrograms for three example PSWEs.</figcaption>
     </figure>
     <p>PSWEs are a promising diagnostic and prognostic biomarker of epilepsy, under investigation in research studies.</p>
-    <p><a href="legacy-comparison.html">Comparison with legacy PSWE code →</a></p>
+    <p><a href="pswe.html">How PSWEs are detected →</a> &nbsp; <a href="legacy-comparison.html">Comparison with legacy PSWE code →</a></p>
   </section>
 
   <section class="content-section" id="publications">
-    <h2>Related publications</h2>
-    <ul class="publication-list">
-      <li><span class="meta">2026 · <em>Epilepsia</em></span><span class="title">Paroxysmal slow waves mark ictal networks.</span><span class="meta">Boyer-Aymé FJM, Imtiaz H, et al. · <a href="https://doi.org/10.1002/epi.70333">doi:10.1002/epi.70333</a></span></li>
-      <li><span class="meta">2026 · <em>Neurocritical Care</em> 44(1):50–55</span><span class="title">Paroxysmal cortical slowing predicts posttraumatic epilepsy after severe traumatic brain injury.</span><span class="meta">Serlin Y, Imtiaz H, et al. · <a href="https://doi.org/10.1007/s12028-025-02282-5">doi:10.1007/s12028-025-02282-5</a></span></li>
-      <li><span class="meta">2025 · <em>Epilepsia</em> 66(12):4869–4880</span><span class="title">Paroxysmal slow wave events as a diagnostic biomarker for epilepsy: Lessons from rural Zambia.</span><span class="meta">Malunga A, Lash S, et al. · <a href="https://doi.org/10.1111/epi.18598">doi:10.1111/epi.18598</a></span></li>
-      <li><span class="meta">2025 · <em>eBioMedicine</em> 116:105780</span><span class="title">Paroxysmal cortical slowing linked to drug-resistant epilepsy.</span><span class="meta">Serlin Y, Imtiaz H, et al. · <a href="https://doi.org/10.1016/j.ebiom.2025.105780">doi:10.1016/j.ebiom.2025.105780</a></span></li>
-      <li><span class="meta">2022 · <em>Epilepsia</em> 63(1):190–198</span><span class="title">Paroxysmal slow wave events predict epilepsy following a first seizure.</span><span class="meta">Zelig D, et al. · <a href="https://doi.org/10.1111/epi.17110">doi:10.1111/epi.17110</a></span></li>
-    </ul>
+    <h2>Research</h2>
+    <p>PSWEs have been studied in five peer-reviewed publications, covering diagnosis after a first seizure, drug-resistant epilepsy, posttraumatic epilepsy, epilepsy care in rural Zambia and the link to deep seizure networks.</p>
+    <p><a class="button" href="pswe.html">PSWEs and publications →</a></p>
   </section>
 
   <section class="features-section" id="features">
@@ -113,39 +107,28 @@
     </ul>
   </section>
 
-  <section class="content-section" id="acknowledgements">
-    <h2>Acknowledgements</h2>
-    <p>NeuroWeave is built on <a href="https://mne.tools/">MNE-Python</a>.</p>
-    <p class="citation">Gramfort A, Luessi M, Larson E, et al. MEG and EEG data analysis with MNE-Python. <em>Frontiers in Neuroscience</em>. 2013;7:267. <a href="https://doi.org/10.3389/fnins.2013.00267">doi:10.3389/fnins.2013.00267</a></p>
-  </section>
 </main>
 
-<footer class="site-footer" id="contact">
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <h2>NeuroWeave</h2>
-        <p>Pre-release. Public release coming soon.</p>
-        <p>Developed by Hamza Imtiaz, PhD Candidate, Friedman Lab, Dalhousie University, Canada.</p>
+        <p>An EEG analysis workbench for detecting paroxysmal slow wave events. Pre-release.</p>
+        <p>Friedman Lab, Dalhousie University, Canada. <a href="about.html">About and contact →</a></p>
       </div>
       <div>
         <h2>Site</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#publications">Publications</a></li>
+          <li><a href="pswe.html">PSWEs &amp; publications</a></li>
           <li><a href="legacy-comparison.html">Validation</a></li>
           <li><a href="index.html#roadmap">Roadmap</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="mailto:hamza@dal.ca">hamza@dal.ca</a></li>
-          <li><a href="https://www.bbbscience.com/">bbbscience.com</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">For research use only. Not a medical device; not for clinical diagnosis or treatment. © 2026 Hamza Imtiaz.</p>
+    <p class="legal">© 2026 Hamza Imtiaz.</p>
   </div>
 </footer>
 </body>
