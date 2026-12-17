@@ -56,7 +56,7 @@
         <div class="stat"><span class="stat-value">+5.7 pp</span><span class="stat-label">higher with NeuroWeave, explained by how event duration is counted</span></div>
         <div class="stat"><span class="stat-value">0.83</span><span class="stat-label">AUC for drug-resistant vs drug-responsive in Bonn (MATLAB code: 0.75)</span></div>
       </div>
-      <p>NeuroWeave and the original MATLAB code were run on the same recordings with the same settings. Every TUH finding reported as significant in the paper was reproduced in the same direction, and the external Bonn cohort reproduced the link to drug resistance and to outcome after epilepsy surgery. The remaining difference in time in PSWEs comes from duration counting and disappears when the MATLAB rule is applied.</p>
+      <p>NeuroWeave and the original MATLAB code were run on the same recordings with the same settings. Every TUH finding reported as significant in the paper was reproduced in the same direction, and the external Bonn cohort reproduced the link to drug resistance and to outcome after epilepsy surgery. The higher time in PSWEs with NeuroWeave comes from how the MATLAB code counts events: it reports each event about 2 s short, drops the last event in each recording, and caps persistent slowing at 99%. Applying those rules to NeuroWeave's events removes the difference. The comparison page lists these <a href="legacy-comparison.html#why-numbers-differ">known issues in the legacy code</a>.</p>
       <p><a class="button" href="legacy-comparison.html">Read the full comparison →</a></p>
     </article>
     <p class="table-note after-papers">Further validation studies will be added here as they are completed.</p>

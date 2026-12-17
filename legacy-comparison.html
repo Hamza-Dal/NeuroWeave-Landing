@@ -89,7 +89,8 @@
           <li>(A) NeuroWeave as reported;</li>
           <li>(B) legacy global-event duration counting and ≥ 5 window threshold;</li>
           <li>(C) legacy ≥ 5 window channel threshold;</li>
-          <li>(D) legacy edge handling and 99% persistent-slowing cap.</li>
+          <li>(D) legacy edge handling and 99% persistent-slowing cap;</li>
+          <li>(E) legacy handling of the last event: the final global event is dropped unless it is the only one.</li>
         </ul></li>
       <li><strong>Replication.</strong> Each TUH analysis in the paper was repeated on legacy and NeuroWeave values with the paper's tests:
         <ul>
@@ -117,9 +118,24 @@
         <tr><td>B. + legacy duration count</td><td class="num">39.3%</td><td class="num">−0.85 pp</td><td class="num">+0.73 pp</td><td class="num">39%</td><td class="num">0.907</td></tr>
         <tr><td>C. + legacy channel window count</td><td class="num">37.6%</td><td class="num">−2.54 pp</td><td class="num">−0.26 pp</td><td class="num">45%</td><td class="num">—</td></tr>
         <tr><td>D. + legacy edge handling, 99% cap</td><td class="num">37.4%</td><td class="num">−2.73 pp</td><td class="num">−0.34 pp</td><td class="num">45%</td><td class="num">0.901</td></tr>
+        <tr><td>E. + last event dropped</td><td class="num">35.3%</td><td class="num">−4.85 pp</td><td class="num">−1.53 pp</td><td class="num">48%</td><td class="num">0.914</td></tr>
       </tbody>
     </table></div>
-    <p class="table-note">The SD of the paired difference stays at about 13.5 pp in every step. The remaining scatter therefore does not come from detection rules.</p>
+    <p class="table-note">Steps A–D: the SD of the paired difference stays at about 13.5 pp. Step E, added after an audit of the legacy code (16 Dec 2026), lowers it to 11.6 pp and gives the closest recording-by-recording agreement (ICC 0.914). Step E overshoots the mean because NeuroWeave stores only events of four or more windows, so it cannot see the brief slow windows that sometimes rescue a final event in the legacy code. The legacy result therefore lies between D and E.</p>
+    <div class="paper" id="why-numbers-differ">
+      <h3>Why the numbers differ</h3>
+      <p>The detection rule is the same in both: MPF between 1 and 6 Hz, for at least 5 s, in at least two channels. The differences come from how events are counted after MPF is calculated.</p>
+      <p>The EEG is cut into 2 s windows, each starting 1 s after the last. If the EEG is slow from 0 to 10 s, 9 windows fall inside it. NeuroWeave measures from the start of the first window to the end of the last: 10 s. The legacy code counts the 9 windows as 9 s, missing the last window's final second, and then takes end minus start (9 − 1): 8 s.</p>
+      <p><strong>Known issues in the legacy code (PSWE_v2.m):</strong></p>
+      <ol>
+        <li>Each event is reported about 2 s shorter than the EEG it covers, as in the example above.</li>
+        <li>The 5 s minimum is applied to the window count, so slowing has to last 6 s to count.</li>
+        <li>An event is closed only when the next one starts, so the last event is dropped: the final global event of each recording, and the last slow stretch in each channel.</li>
+        <li>Fully slow recordings are capped at 99%.</li>
+        <li>The first MPF window is padded with 1 s of zeros, so legacy event times are 1 s later than in NeuroWeave. This does not change time in PSWEs.</li>
+      </ol>
+      <p>NeuroWeave has one convention of its own to note. Because it measures the full span of overlapping windows, a single fast window between two slow stretches leaves no gap in time. Counting events as windows × 1 s instead lowers NeuroWeave's mean time in PSWEs from 45.8% to 43.3% and its recordings at 97.5% or above from 80 to 69, with the same epilepsy vs non-epilepsy discrimination (AUC 0.597).</p>
+    </div>
 
     <h3>3.2 Replication of the eBioMedicine TUH analyses</h3>
     <figure class="figure">
@@ -141,7 +157,7 @@
     </figure>
     <figure class="figure">
       <img src="assets/legacy/ebio_fig1d_distribution.png?v=20261218" width="2597" height="836" loading="lazy" decoding="async" alt="PSWEs per minute against time in PSWEs for legacy and NeuroWeave, and histograms of time in PSWEs">
-      <figcaption><strong>Figure 6.</strong> Replication of eBioMedicine Fig. 1d and the distribution of time in PSWEs. (Left, middle) PSWE rate rises with time in PSWEs, peaks at about 55%, and then falls as events merge into longer ones. Both implementations show this arch. (Right) NeuroWeave has fewer recordings with no PSWEs (10 vs 63) and more at 97.5% or above (80 vs 38). The first follows from the channel threshold: a run of four slow windows covers 5 s of EEG and counts in NeuroWeave, but not in the legacy code, which requires five windows. The second follows from the duration count and from the legacy 99% cap on persistent slowing.</figcaption>
+      <figcaption><strong>Figure 6.</strong> Replication of eBioMedicine Fig. 1d and the distribution of time in PSWEs. (Left, middle) PSWE rate rises with time in PSWEs, peaks at about 55%, and then falls as events merge into longer ones. Both implementations show this arch. (Right) NeuroWeave has fewer recordings with no PSWEs (10 vs 63) and more at 97.5% or above (80 vs 38). Both follow from how the legacy code counts events (see <a href="#why-numbers-differ">Why the numbers differ</a>). Recordings with little slowing often have only one event per channel; the legacy code drops it as the last event and reports zero. Applying the legacy counting to NeuroWeave's events gives 26 to 57 recordings with no PSWEs, depending on how often a brief slow window follows the last event (legacy 63). Recordings with lots of slowing lose about 2 s per event and their final event, and are capped at 99%, so fewer reach 97.5%: 23 to 43 with the legacy counting (legacy 38).</figcaption>
     </figure>
     <div class="table-wrap"><table>
       <caption class="table-note" style="caption-side: top; text-align: left; padding-bottom: 8px;"><strong>Table 2.</strong> Published findings, the original results and NeuroWeave. Values are medians unless marked as means; p values from two-sided Mann-Whitney U.</caption>
@@ -197,8 +213,8 @@
 
   <section class="content-section">
     <h2>4. Discussion</h2>
-    <p>NeuroWeave reproduces the TUH and Bonn findings of Serlin et al. (2025). The group differences, their direction, the channels involved and the discrimination are all preserved, and several contrasts are slightly stronger. NeuroWeave's higher time in PSWEs is explained by event duration: the MATLAB code counts each event about 2 s shorter than the EEG its windows cover, while NeuroWeave counts the full span. Applying the MATLAB rule to NeuroWeave's events removes the difference.</p>
-    <p>Some recordings still differ after this correction. These differences come from preprocessing, mainly ICA, which is implemented differently in EEGLAB and MNE. In the MATLAB pipeline ICA also started from a random point on each run, so repeated runs of the same recording could differ. NeuroWeave fixes the ICA starting point and saves the settings and software versions with each result, so a rerun gives the same output.</p>
+    <p>NeuroWeave reproduces the TUH and Bonn findings of Serlin et al. (2025). The group differences, their direction, the channels involved and the discrimination are all preserved, and several contrasts are slightly stronger. NeuroWeave's higher time in PSWEs is explained by how events are counted: the MATLAB code reports each event about 2 s shorter than the EEG its windows cover, needs 6 s of slowing to meet its 5 s minimum, drops the last event, and caps persistent slowing at 99%. NeuroWeave counts the full span. Applying the MATLAB counting to NeuroWeave's events removes the difference in the mean and reproduces both ends of the distribution. These are issues in the legacy code, not in the method; the published group findings hold under every counting convention tested.</p>
+    <p>Some recordings still differ after this correction, in both directions. These differences come from preprocessing, mainly ICA, which is implemented differently in EEGLAB and MNE. In the MATLAB pipeline ICA also started from a random point on each run, so repeated runs of the same recording could differ. NeuroWeave fixes the ICA starting point and saves the settings and software versions with each result, so a rerun gives the same output.</p>
     <p>Results are comparable within a study as long as one implementation is used throughout. Values from the MATLAB code and from NeuroWeave should not be pooled without accounting for the duration difference.</p>
     <p><strong>Limitations.</strong></p>
     <ul>
