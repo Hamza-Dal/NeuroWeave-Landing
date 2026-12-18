@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroWeave: Preprocessing sensitivity of PSWE detection</title>
+  <meta name="description" content="How band-pass filtering, line-noise removal, reference and ICA change PSWE detection in the same resting EEG from 60 healthy adults.">
+  <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/preprocessing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NeuroWeave">
+  <meta property="og:title" content="Preprocessing sensitivity of PSWE detection">
+  <meta property="og:description" content="How band-pass filtering, line-noise removal, reference and ICA change PSWE detection in the same resting EEG from 60 healthy adults.">
+  <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/preprocessing.html">
+  <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/preprocessing/single-setting.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#232632">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261218" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261218" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261218r3">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261218" alt="" width="30" height="30">NeuroWeave</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="study-report">
+  <header class="title-block">
+    <a class="button" href="research.html">← Back to research</a>
+    <h1>Preprocessing sensitivity of PSWE detection</h1>
+    <p class="title-lead">Hamza Imtiaz · Friedman Lab, Dalhousie University · Methods report, December 2026</p>
+  </header>
+
+  <section class="content-section" id="summary">
+    <h2>Summary</h2>
+    <p><strong>Background.</strong> Paroxysmal slow wave events (PSWEs) are detected from the median power frequency (MPF) of the EEG, so any preprocessing step that changes the spectrum can change how much slowing is detected. We measured how large these effects are.</p>
+    <p><strong>Methods.</strong> In the first eyes-closed recording of 60 healthy adults (OpenNeuro test–retest dataset), we changed one preprocessing setting at a time: upper cutoff, line-noise removal, reference and ICA. We then compared three ICA solvers at three ICLabel thresholds. Settings were judged by artifact flags (PREP), convergence and processing time, not by time in PSWEs. We also compared two archived pipelines across all 360 eyes-open and eyes-closed recordings.</p>
+    <p><strong>Results.</strong> Single settings shifted mean time in PSWEs by up to 31 percentage points (pp) but PREP-flagged epochs by at most 4.2 pp. The three solvers reduced flags by similar amounts but differed in convergence (Extended Infomax 19/60, FastICA 56/60, Picard 60/60) and median added time (138, 74 and 332 s). Between the archived pipelines, time in PSWEs fell by 13.1 pp with eyes open and 4.7 pp with eyes closed, and the eyes-open excess persisted.</p>
+    <p><strong>Conclusion.</strong> Preprocessing can change PSWE burden by as much as the group differences reported in epilepsy, so settings must be fixed and reported. Fewer PSWEs do not by themselves mean a cleaner signal. Our working pipeline is 1–100 Hz, average reference and FastICA at a 90% ICLabel threshold, provisional until rejected components are reviewed for genuine slowing.</p>
+  </section>
+
+  <section class="content-section" id="introduction">
+    <h2>1. Introduction</h2>
+    <p>A PSWE is a period in which the MPF stays between 1 and 6 Hz for at least 5 s in at least two channels (Milikovsky et al., 2019). Time in PSWEs is higher in epilepsy than in non-epileptic controls (Serlin et al., 2025). Because the detector uses the median of the whole spectrum, removing high-frequency power lowers the MPF and removing slow ocular artifacts raises it, even when cortical slowing is unchanged.</p>
+    <p>Preprocessing choices are known to change downstream EEG measures (Delorme, 2023), and equally reasonable pipelines can give different results from the same data (Steegen et al., 2016). This report asks how large these effects are for PSWEs, which steps cause them, and how to choose settings without using the PSWE result as the criterion.</p>
+  </section>
+
+  <section class="content-section" id="methods">
+    <h2>2. Methods</h2>
+    <h3>2.1 Data</h3>
+    <p>OpenNeuro <a href="https://openneuro.org/datasets/ds004148/versions/1.0.1">ds004148 v1.0.1</a> (Wang et al., 2022) contains 60 healthy young adults recorded in three sessions, each with 5 min of eyes-open and 5 min of eyes-closed rest (FCz reference, 50 Hz mains). The shared eyes-open files had already been corrected for ocular artifacts. Sections 3.1 and 3.2 used the first eyes-closed recording per participant; section 3.3 used all 360 recordings, restricted to 19 channels of the 10–20 system.</p>
+
+    <h3>2.2 Configurations</h3>
+    <p>NW-Scout, an extension of NeuroWeave, ran each recording through NeuroWeave's preprocessing and detection under controlled settings, changing one setting against a shared control (Table 1). The solver study compared Extended Infomax (Lee et al., 1999), FastICA (Hyvärinen, 1999) and Picard (Ablin et al., 2018). Each decomposition was fitted once and its ICLabel classification reused at all three thresholds.</p>
+    <div class="table-wrap"><table>
+      <caption>Table 1. Configurations</caption>
+      <thead><tr><th>Comparison</th><th>Changed</th><th>Held fixed</th></tr></thead>
+      <tbody>
+        <tr><td>Upper cutoff</td><td>1–45 vs 1–100 Hz</td><td>Average reference; line removal and ICA off</td></tr>
+        <tr><td>Line noise</td><td>Off vs notch vs spectrum fitting (50 Hz and confirmed harmonics)</td><td>1–100 Hz; average reference; ICA off</td></tr>
+        <tr><td>Reference</td><td>Recorded (FCz) vs average</td><td>1–100 Hz; notch; ICA off</td></tr>
+        <tr><td>ICA threshold</td><td>Off vs Extended Infomax at 90, 80, 70%</td><td>1–100 Hz; average reference; line removal off</td></tr>
+        <tr><td>ICA solver</td><td>Extended Infomax, FastICA, Picard at 90, 80, 70%, vs off</td><td>1–100 Hz; average reference; spectrum fitting; seed 97; 500 iterations</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">The threshold is the minimum ICLabel probability of an artifact class (muscle, eye, heart) for a component to be rejected, not the fraction of components removed.</p>
+
+    <h3>2.3 Outcomes and statistics</h3>
+    <p>The detection outcome was time in PSWEs, with event rate, duration, MPF and channel involvement as secondary outcomes. The quality outcome was the percentage of 2 s epochs flagged by PREP (Bigdely-Shamlo et al., 2015). For ICA we also recorded convergence within 500 iterations and added preprocessing time on one workstation. Settings were compared on quality and cost only.</p>
+    <p>Paired comparisons used participant-level sign-flip permutation tests with Holm correction within each outcome and comparison, and 95% bootstrap intervals. Event measures used participants with events under both configurations.</p>
+
+    <h3>2.4 Archived pipelines</h3>
+    <p>Two complete runs of all 360 recordings were made with different NeuroWeave versions. The September 2026 run used 1–45 Hz and Extended Infomax at the original 500 Hz; 314 of 360 fits reached the iteration limit. The December 2026 run used 250 Hz, 1–100 Hz, average reference, notch filtering at 50 Hz and detected harmonics, and FastICA at 90%. Sessions were averaged within participant and condition, and runs were compared with two-sided Wilcoxon signed-rank tests, Holm-corrected across the two conditions. Because the runs differ in several settings and in code, their difference cannot be attributed to any one of them.</p>
+  </section>
+
+  <section class="content-section" id="results">
+    <h2>3. Results</h2>
+    <h3>3.1 Single settings</h3>
+    <p>Changing the reference reduced time in PSWEs by 25.7 pp without changing PREP flags (Figure 1). ICA reduced time in PSWEs by 29–31 pp and flags by 3.5–4.2 pp. Raising the cutoff to 100 Hz reduced time in PSWEs by 11.0 pp and slightly increased flags. Both line-noise methods reduced residual 50 Hz detections by about 14 pp and increased time in PSWEs by about 6 pp.</p>
+    <figure class="figure">
+      <a href="assets/preprocessing/single-setting.png"><img src="assets/preprocessing/single-setting.png" width="2592" height="958" loading="lazy" decoding="async" alt="Bar chart: each preprocessing change shifts time in PSWEs by up to 31 percentage points but PREP-flagged epochs by at most 4."></a>
+      <figcaption><strong>Figure 1.</strong> Mean paired change from each setting's own control in the first eyes-closed session (n = 60), with 95% bootstrap intervals. Teal: filter, line-noise and reference settings. Red: Extended Infomax ICA at three ICLabel thresholds. Rows cannot be added.</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <caption>Table 2. Mean paired change, first eyes-closed session (n = 60)</caption>
+      <thead><tr><th>Change</th><th>Time in PSWEs</th><th>PREP-flagged epochs</th><th>Event duration</th><th>Event MPF</th></tr></thead>
+      <tbody>
+        <tr><td>Upper cutoff 45 → 100 Hz</td><td class="num">−10.96 pp</td><td class="num">+0.92 pp</td><td class="num">−6.99 s</td><td class="num">−0.03 Hz (ns)</td></tr>
+        <tr><td>Line removal off → notch</td><td class="num">+6.27 pp</td><td class="num">−0.60 pp</td><td class="num">+0.59 s (ns)</td><td class="num">+0.01 Hz (ns)</td></tr>
+        <tr><td>Line removal off → spectrum fit</td><td class="num">+5.68 pp</td><td class="num">−0.70 pp</td><td class="num">+0.54 s (ns)</td><td class="num">+0.01 Hz (ns)</td></tr>
+        <tr><td>Recorded → average reference</td><td class="num">−25.68 pp</td><td class="num">+0.19 pp (ns)</td><td class="num">−29.10 s</td><td class="num">−0.33 Hz</td></tr>
+        <tr><td>ICA off → Extended Infomax 90%</td><td class="num">−29.38 pp</td><td class="num">−3.53 pp</td><td class="num">−14.01 s</td><td class="num">+0.76 Hz</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">ns: Holm-adjusted p ≥ 0.05. Event measures use 44–59 participants with events under both configurations.</p>
+    <details><summary>Power spectra for the cutoff and line-noise comparisons</summary>
+      <figure class="figure narrow"><a href="assets/preprocessing/band-pass-psd.png"><img loading="lazy" src="assets/preprocessing/band-pass-psd.png" alt="Power spectra with 45 and 100 Hz upper cutoffs"></a><figcaption>Average reference, ICA and line removal off. Lower panels expand the regions around 50 and 100 Hz.</figcaption></figure>
+      <figure class="figure narrow"><a href="assets/preprocessing/line-noise-psd.png"><img loading="lazy" src="assets/preprocessing/line-noise-psd.png" alt="Notch filtering and spectrum fitting near 50 and 100 Hz"></a><figcaption>Notch filtering attenuated the 100 Hz harmonic more than spectrum fitting (7.0 vs 4.5 dB at detected frequencies).</figcaption></figure>
+    </details>
+
+    <h3>3.2 ICA solver and threshold</h3>
+    <p>At every threshold the three solvers reduced PREP flags and time in PSWEs by similar amounts, but differed in convergence and cost (Figure 2, Table 3). Extended Infomax, the solver ICLabel was developed with, converged on only 19 of 60 recordings within 500 iterations. Picard converged on all 60 but was slowest. FastICA converged on 56 at the lowest cost.</p>
+    <figure class="figure">
+      <a href="assets/preprocessing/ica.png"><img src="assets/preprocessing/ica.png" width="2787" height="928" loading="lazy" decoding="async" alt="ICA solvers: Picard converges on 60 of 60 recordings, FastICA on 56 and Extended Infomax on 19; FastICA adds the least time; flag and PSWE reductions are similar across solvers."></a>
+      <figcaption><strong>Figure 2.</strong> ICA solvers on the first eyes-closed session (n = 60; 1–100 Hz, average reference, spectrum fitting). Added time is the median and IQR relative to ICA off. Changes in PREP flags and time in PSWEs are mean paired differences from ICA off at each ICLabel threshold, with 95% bootstrap intervals.</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <caption>Table 3. ICA at 90% compared with ICA off (n = 60)</caption>
+      <thead><tr><th>Solver</th><th>Converged</th><th>Added time, median (mean)</th><th>PREP-flagged epochs</th><th>Time in PSWEs</th></tr></thead>
+      <tbody>
+        <tr><td>Extended Infomax</td><td class="num">19/60</td><td class="num">138 s (195 s)</td><td class="num">−2.89 pp</td><td class="num">−35.64 pp</td></tr>
+        <tr><td>FastICA</td><td class="num">56/60</td><td class="num">74 s (102 s)</td><td class="num">−3.06 pp</td><td class="num">−36.31 pp</td></tr>
+        <tr><td>Picard</td><td class="num">60/60</td><td class="num">332 s (367 s)</td><td class="num">−2.88 pp</td><td class="num">−33.97 pp</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">Without ICA: 9.4% of epochs flagged, 55.3% time in PSWEs. Times per 5-min recording, one numerical thread. All changes from ICA off: Holm p &lt; 0.001. Solver differences were not tested for equivalence.</p>
+    <p>Lowering the FastICA threshold from 90% to 70% reduced flags by only a further 0.3 pp, so we kept 90%. At 90%, FastICA removed about a third of flagged epochs (9.4% to 6.3%) but about two thirds of PSWE time. In the 46 participants with events under both configurations, remaining events were 13.6 s shorter with a 0.78 Hz higher MPF.</p>
+
+    <h3>3.3 Archived pipelines</h3>
+    <p>Mean time in PSWEs fell from 59.3% to 46.2% with eyes open and from 25.4% to 20.7% with eyes closed (Figure 3). In both runs time in PSWEs was higher with eyes open, with a midline maximum, and the eyes-open minus eyes-closed difference narrowed from 33.9 to 25.5 pp.</p>
+    <figure class="figure">
+      <a href="assets/preprocessing/paired.png"><img src="assets/preprocessing/paired.png" width="2371" height="1117" loading="lazy" decoding="async" alt="Scalp maps and bars: time in PSWEs fell from 59.3% to 46.2% with eyes open and from 25.4% to 20.7% with eyes closed; the midline pattern persisted."></a>
+      <figcaption><strong>Figure 3.</strong> Two archived pipelines, three sessions averaged per participant (n = 60). Maps show channel means on one scale centred on the mean of all 76 channel values ± 2 SD; colours saturate outside it, and the negative lower bound is a display limit. Bars show whole-recording means ± SEM; brackets compare runs within each eye condition (Wilcoxon signed-rank, Holm-corrected).</figcaption>
+    </figure>
+  </section>
+
+  <section class="content-section" id="discussion">
+    <h2>4. Discussion</h2>
+    <p>Single preprocessing settings shifted time in PSWEs by up to 31 pp in healthy adults. In the TUH cohort of Serlin et al. (2025), median time in PSWEs was 24.9% without epilepsy and 35.9% with epilepsy. Preprocessing alone could therefore create or hide a group difference of that size, so settings must be identical across groups and reported in full.</p>
+    <p>PSWE and artifact outcomes did not move together. The reference shifted time in PSWEs by 25.7 pp with no change in flags, and ICA removed a third of flagged epochs but two thirds of PSWE time. Some of what ICA removed was probably slow ocular or movement activity counted as slowing; some may have been genuine cortical slowing in components labelled as artifacts. These data cannot separate the two, which is why PSWE burden was not used to choose settings.</p>
+    <p>The eyes-open excess survived both pipelines, though its size depended on processing. Since alpha normally dominates with eyes closed, residual ocular activity that survived the dataset's own correction is the most likely explanation, consistent with the frontal-midline maximum.</p>
+
+    <h3>Working pipeline</h3>
+    <p>For comparable scalp EEG we use 1–100 Hz, average reference, line-noise removal at the local mains frequency and confirmed harmonics, and FastICA rejecting components assigned to an artifact class with at least 90% probability. The 100 Hz cutoff matches ICLabel's training conditions (Pion-Tonachini et al., 2019). FastICA was chosen for convergence and cost, as it removed as many flagged epochs as the other solvers. Notch filtering and spectrum fitting performed equivalently. Convergence should be checked per recording.</p>
+
+    <h3>Limitations</h3>
+    <ul>
+      <li>Signal quality was measured indirectly, with automated flags; detected events were not reviewed by an expert.</li>
+      <li>ICLabel has not been validated on FastICA or Picard components, and rejected components were not reviewed for genuine slowing.</li>
+      <li>Controlled comparisons used one eyes-closed session from young healthy adults; effects may differ in clinical EEG.</li>
+      <li>The archived runs differ in several settings and in code; a matched three-session run of the working pipeline is pending.</li>
+    </ul>
+  </section>
+
+  <section class="content-section" id="future-work">
+    <h2>5. Future work</h2>
+    <p>Each comparison here changes one setting against a fixed background, so interactions remain untested. A multiverse analysis (Steegen et al., 2016) would run a prespecified set of defensible pipelines on the same recordings, with acceptance criteria for artifacts, convergence and slow-signal preservation fixed in advance, and report how an effect such as the eyes-open minus eyes-closed difference varies across them. Expert review of rejected components and a matched comparison of notch filtering and spectrum fitting would also strengthen the working pipeline.</p>
+  </section>
+
+  <section class="content-section" id="references">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Ablin P, Cardoso JF, Gramfort A. Faster independent component analysis by preconditioning with Hessian approximations. <em>IEEE Trans Signal Process</em>. 2018;66(15):4040–4049. <a href="https://doi.org/10.1109/TSP.2018.2844203">doi:10.1109/TSP.2018.2844203</a></li>
+      <li>Bigdely-Shamlo N, Mullen T, Kothe C, Su KM, Robbins KA. The PREP pipeline: standardized preprocessing for large-scale EEG analysis. <em>Front Neuroinform</em>. 2015;9:16. <a href="https://doi.org/10.3389/fninf.2015.00016">doi:10.3389/fninf.2015.00016</a></li>
+      <li>Delorme A. EEG is better left alone. <em>Sci Rep</em>. 2023;13:2372. <a href="https://doi.org/10.1038/s41598-023-27528-0">doi:10.1038/s41598-023-27528-0</a></li>
+      <li>Hyvärinen A. Fast and robust fixed-point algorithms for independent component analysis. <em>IEEE Trans Neural Netw</em>. 1999;10(3):626–634. <a href="https://doi.org/10.1109/72.761722">doi:10.1109/72.761722</a></li>
+      <li>Lee TW, Girolami M, Sejnowski TJ. Independent component analysis using an extended infomax algorithm for mixed subgaussian and supergaussian sources. <em>Neural Comput</em>. 1999;11(2):417–441. <a href="https://doi.org/10.1162/089976699300016719">doi:10.1162/089976699300016719</a></li>
+      <li>Milikovsky DZ, Ofer J, Senatorov VV, et al. Paroxysmal slow cortical activity in Alzheimer's disease and epilepsy is associated with blood-brain barrier dysfunction. <em>Sci Transl Med</em>. 2019;11:eaaw8954. <a href="https://doi.org/10.1126/scitranslmed.aaw8954">doi:10.1126/scitranslmed.aaw8954</a></li>
+      <li>Pion-Tonachini L, Kreutz-Delgado K, Makeig S. ICLabel: an automated electroencephalographic independent component classifier, dataset, and website. <em>NeuroImage</em>. 2019;198:181–197. <a href="https://doi.org/10.1016/j.neuroimage.2019.05.026">doi:10.1016/j.neuroimage.2019.05.026</a></li>
+      <li>Serlin Y, Imtiaz H, Avigdor T, et al. <em>eBioMedicine</em>. 2025;116:105780. <a href="https://doi.org/10.1016/j.ebiom.2025.105780">doi:10.1016/j.ebiom.2025.105780</a></li>
+      <li>Steegen S, Tuerlinckx F, Gelman A, Vanpaemel W. Increasing transparency through a multiverse analysis. <em>Perspect Psychol Sci</em>. 2016;11(5):702–712. <a href="https://doi.org/10.1177/1745691616658637">doi:10.1177/1745691616658637</a></li>
+      <li>Wang Y, Duan W, Dong D, Ding L, Lei X. A test-retest resting, and cognitive state EEG dataset during multiple subject-driven states. <em>Sci Data</em>. 2022;9:566. <a href="https://doi.org/10.1038/s41597-022-01607-9">doi:10.1038/s41597-022-01607-9</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Friedman Lab, Dalhousie University</p>
+  </div>
+</footer>
+</body>
+</html>

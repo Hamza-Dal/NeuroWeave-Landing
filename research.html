@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroWeave: Research</title>
+  <meta name="description" content="Research on EEG methods and paroxysmal slow wave events using NeuroWeave.">
+  <link rel="canonical" href="https://hamza-dal.github.io/NeuroWeave-Landing/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroWeave">
+  <meta property="og:title" content="NeuroWeave: Research">
+  <meta property="og:description" content="Research on EEG methods and paroxysmal slow wave events using NeuroWeave.">
+  <meta property="og:url" content="https://hamza-dal.github.io/NeuroWeave-Landing/research.html">
+  <meta property="og:image" content="https://hamza-dal.github.io/NeuroWeave-Landing/assets/preprocessing/paired.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#232632">
+  <link rel="icon" href="assets/neuroweave-logo.svg?v=20261218" type="image/svg+xml">
+  <link rel="icon" href="assets/neuroweave-logo.png?v=20261218" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=20261218r3">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/neuroweave-logo.svg?v=20261218" alt="" width="30" height="30">NeuroWeave</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <header class="title-block">
+    <h1>Research</h1>
+  </header>
+
+  <section class="content-section" id="validation">
+    <h2>Does NeuroWeave reproduce the published PSWE findings?</h2>
+    <article class="paper research-feature">
+      <div>
+        <p class="paper-meta">Technical note · TUH and Bonn cohorts</p>
+        <p>We reanalysed the 1,064 TUH EEGs of Serlin et al. (<em>eBioMedicine</em>, 2025) with NeuroWeave and compared them recording by recording with the original MATLAB output. Agreement was strong (ρ = 0.91), and every significant TUH finding was reproduced in the same direction. NeuroWeave reports 5.7 percentage points more time in PSWEs, explained by how the legacy code counts event duration.</p>
+        <p><a class="button" href="legacy-comparison.html">Read the comparison →</a></p>
+      </div>
+      <figure class="figure">
+        <a href="legacy-comparison.html"><img src="assets/legacy/ebio_pswe_compact.png?v=20261218c" width="1281" height="1109" alt="Time in PSWEs by group and seven-channel event duration, original code (top) and NeuroWeave (bottom); the same group differences appear in both."></a>
+      </figure>
+    </article>
+  </section>
+
+  <section class="content-section" id="methods">
+    <h2>How much does preprocessing change PSWE detection?</h2>
+    <article class="paper research-feature">
+      <div>
+        <p class="paper-meta">Methods report · OpenNeuro test–retest cohort</p>
+        <p>Band-pass, line-noise removal, reference and ICA settings were changed one at a time in resting EEG from 60 healthy adults. Single settings shifted time in PSWEs by up to 31 percentage points while changing artifact flags by at most 4. Three ICA solvers are compared on artifact flags, convergence and processing time.</p>
+        <p><a class="button" href="preprocessing.html">Read the report →</a></p>
+      </div>
+      <figure class="figure">
+        <a href="preprocessing.html#results"><img src="assets/preprocessing/paired.png" width="2371" height="1117" alt="Scalp maps and bars of time in PSWEs, eyes open and closed, under two archived pipelines."></a>
+      </figure>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Friedman Lab, Dalhousie University</p>
+  </div>
+</footer>
+</body>
+</html>

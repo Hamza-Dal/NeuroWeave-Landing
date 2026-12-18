@@ -185,3 +185,28 @@ td:first-child { min-width: 15em; }
 .abstract-grid p { margin: 0 0 10px; font-size: .95rem; line-height: 1.55; }
 .abstract-grid strong { color: var(--link); }
 @media (max-width: 860px) { .paper-toc { columns: 1; } }
+
+/* Research reports */
+.research-feature { display:grid; grid-template-columns: 4fr 5fr; gap:32px; align-items:center; }
+.research-feature .figure { margin:0; }
+.research-feature h2 a, .research-feature h3 a { color:var(--text); }
+.study-report summary { color:var(--link); cursor:pointer; }
+.study-report details[open] summary { margin-bottom:16px; }
+.study-report caption { text-align:left; padding:0 0 10px; color:var(--muted); font-size:.88rem; font-weight:600; }
+.refs { padding-left:1.4em; }
+.refs li + li { margin-top:8px; }
+.refs a { word-break:break-all; }
+.study-report td:first-child { min-width:9em; }
+@media (max-width:860px) {
+  .research-feature { grid-template-columns:1fr; gap:12px; }
+  .study-report section { scroll-margin-top:64px; }
+}
+@media (max-width:540px) {
+  .site-nav ul { gap:2px; }
+  .site-nav a { font-size:.82rem; padding:6px 4px; }
+  .study-report .figure img { padding:2px; }
+}
+
+/* Report width: figures and tables match the text column */
+.study-report .figure, .study-report .table-wrap, .study-report details, .study-report .table-note { max-width: 980px; margin-left: 0; margin-right: 0; }
+.study-report .figure figcaption { margin-left: 0; }
