@@ -80,6 +80,7 @@
 
     <h3>2.4 Archived pipelines</h3>
     <p>Two complete runs of all 360 recordings were made with different NeuroWeave versions. The September 2026 run used 1–45 Hz and Extended Infomax at the original 500 Hz; 314 of 360 fits reached the iteration limit. The December 2026 run used 250 Hz, 1–100 Hz, average reference, notch filtering at 50 Hz and detected harmonics, and FastICA at 90%. Sessions were averaged within participant and condition, and runs were compared with two-sided Wilcoxon signed-rank tests, Holm-corrected across the two conditions. Because the runs differ in several settings and in code, their difference cannot be attributed to any one of them.</p>
+    <p>In the first session of the December run, we also compared absolute band power (Welch, 1–45 Hz) and time in PSWEs between eyes open and eyes closed at each electrode, using two-sided Wilcoxon signed-rank tests. Holm correction covered all 95 band-power tests and, separately, the 19 PSWE tests.</p>
   </section>
 
   <section class="content-section" id="results">
@@ -131,13 +132,20 @@
       <a href="assets/preprocessing/paired.png"><img src="assets/preprocessing/paired.png" width="2371" height="1117" loading="lazy" decoding="async" alt="Scalp maps and bars: time in PSWEs fell from 59.3% to 46.2% with eyes open and from 25.4% to 20.7% with eyes closed; the midline pattern persisted."></a>
       <figcaption><strong>Figure 3.</strong> Two archived pipelines, three sessions averaged per participant (n = 60). Maps show channel means on one scale centred on the mean of all 76 channel values ± 2 SD; colours saturate outside it, and the negative lower bound is a display limit. Bars show whole-recording means ± SEM; brackets compare runs within each eye condition (Wilcoxon signed-rank, Holm-corrected).</figcaption>
     </figure>
+
+    <h3>3.4 Band power with eyes open</h3>
+    <p>Alpha power was lower with eyes open at all 19 electrodes, most strongly over posterior electrodes (Figure 4). Delta power was higher only at Fp1 and Fp2. Time in PSWEs increased most at Fz, Cz and Pz (28–32 pp), where alpha and beta power fell and delta power did not change significantly.</p>
+    <figure class="figure">
+      <a href="assets/preprocessing/eo-ec-bandpower.png"><img src="assets/preprocessing/eo-ec-bandpower.png" width="2600" height="1502" loading="lazy" decoding="async" alt="Scalp maps of eyes-open minus eyes-closed differences: alpha power falls at every electrode, delta rises only at Fp1 and Fp2, and time in PSWEs rises most along the midline."></a>
+      <figcaption><strong>Figure 4.</strong> Eyes-open minus eyes-closed differences by electrode, first session (n = 60). Band-power colour scales show each band's mean ± 2 SD across electrodes, so colours are not comparable between bands; all alpha differences are negative. Time in PSWEs is in percentage points, centred on zero. Colours saturate outside each range. White circles: Holm-adjusted p &lt; 0.05.</figcaption>
+    </figure>
   </section>
 
   <section class="content-section" id="discussion">
     <h2>4. Discussion</h2>
-    <p>Single preprocessing settings shifted time in PSWEs by up to 31 pp in healthy adults. In the TUH cohort of Serlin et al. (2025), median time in PSWEs was 24.9% without epilepsy and 35.9% with epilepsy. Preprocessing alone could therefore create or hide a group difference of that size, so settings must be identical across groups and reported in full.</p>
+    <p>Single preprocessing settings shifted time in PSWEs by up to 31 pp in healthy adults. In the TUH cohort of Serlin et al. (2025), median time in PSWEs was 24.9% without epilepsy and 35.9% with epilepsy. Preprocessing alone could therefore create or hide a group difference of that size, so settings must be reported in full, and any differences between groups or centres accounted for.</p>
     <p>PSWE and artifact outcomes did not move together. The reference shifted time in PSWEs by 25.7 pp with no change in flags, and ICA removed a third of flagged epochs but two thirds of PSWE time. Some of what ICA removed was probably slow ocular or movement activity counted as slowing; some may have been genuine cortical slowing in components labelled as artifacts. These data cannot separate the two, which is why PSWE burden was not used to choose settings.</p>
-    <p>The eyes-open excess survived both pipelines, though its size depended on processing. Since alpha normally dominates with eyes closed, residual ocular activity that survived the dataset's own correction is the most likely explanation, consistent with the frontal-midline maximum.</p>
+    <p>The eyes-open excess survived both pipelines, though its size depended on processing. Loss of alpha power with eyes open is a likely major contributor, since it lowers the MPF without requiring any increase in slow power (Figure 4).</p>
 
     <h3>Working pipeline</h3>
     <p>For comparable scalp EEG we use 1–100 Hz, average reference, line-noise removal at the local mains frequency and confirmed harmonics, and FastICA rejecting components assigned to an artifact class with at least 90% probability. The 100 Hz cutoff matches ICLabel's training conditions (Pion-Tonachini et al., 2019). FastICA was chosen for convergence and cost, as it removed as many flagged epochs as the other solvers. Notch filtering and spectrum fitting performed equivalently. Convergence should be checked per recording.</p>
