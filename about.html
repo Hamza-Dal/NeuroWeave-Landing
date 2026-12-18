@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/neuroweave-logo.svg?v=20261218" type="image/svg+xml">
   <link rel="icon" href="assets/neuroweave-logo.png?v=20261218" type="image/png">
   <link rel="stylesheet" href="assets/site.css?v=20261218r3">
+  <style>#acknowledgements .refs a { word-break: normal; overflow-wrap: anywhere; }</style>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -36,19 +37,17 @@
 
 <main id="content">
   <header class="title-block">
-    <a class="button" href="index.html">← Back to home</a>
     <h1>About</h1>
   </header>
 
-  <section class="content-section" id="about">
-    <h2>About NeuroWeave</h2>
+  <section class="content-section" id="about" aria-label="About NeuroWeave">
     <p>NeuroWeave is an EEG analysis workbench for detecting paroxysmal slow wave events (PSWEs). It is a Python implementation of the PSWE method developed in the Friedman Lab at Dalhousie University and published with collaborators, and adds tools for importing, preprocessing, analysing and exporting EEG data.</p>
     <p>NeuroWeave is in development, and a public release is planned.</p>
-    <p class="maintainer">Developed and maintained by Hamza Imtiaz, Friedman Lab, Dalhousie University.</p>
   </section>
 
   <section class="content-section" id="contact">
     <h2>Contact</h2>
+    <p>Developed and maintained by Hamza Imtiaz, Friedman Lab, Dalhousie University.</p>
     <ul>
       <li>Email: <a href="mailto:hamza@dal.ca">hamza@dal.ca</a></li>
       <li>Lab: <a href="https://www.bbbscience.com/">bbbscience.com</a></li>
@@ -57,8 +56,59 @@
 
   <section class="content-section" id="acknowledgements">
     <h2>Acknowledgements</h2>
-    <p>NeuroWeave is built on <a href="https://mne.tools/">MNE-Python</a>.</p>
-    <p class="citation">Gramfort A, Luessi M, Larson E, et al. MEG and EEG data analysis with MNE-Python. <em>Frontiers in Neuroscience</em>. 2013;7:267. <a href="https://doi.org/10.3389/fnins.2013.00267">doi:10.3389/fnins.2013.00267</a></p>
+    <p>NeuroWeave is built on open-source software, published methods and shared EEG data. We thank the people who develop and maintain them. If you use NeuroWeave in your research, please also cite the tools and datasets your analysis relied on.</p>
+
+    <h3>PSWE method</h3>
+    <ul class="refs">
+      <li>PSWEs were first described by Milikovsky DZ, Ofer J, Senatorov VV, et al. Paroxysmal slow cortical activity in Alzheimer's disease and epilepsy is associated with blood-brain barrier dysfunction. <em>Science Translational Medicine</em>. 2019;11:eaaw8954. <a href="https://doi.org/10.1126/scitranslmed.aaw8954">doi:10.1126/scitranslmed.aaw8954</a>. Later work is listed under <a href="publications.html">Publications</a>.</li>
+      <li><strong><a href="https://eeglab.org/">EEGLAB</a></strong>: preprocessing in the original MATLAB pipeline that NeuroWeave ports and is validated against. Delorme A, Makeig S. <em>Journal of Neuroscience Methods</em>. 2004;134(1):9–21. <a href="https://doi.org/10.1016/j.jneumeth.2003.10.009">doi:10.1016/j.jneumeth.2003.10.009</a></li>
+    </ul>
+
+    <h3>EEG processing</h3>
+    <ul class="refs">
+      <li><strong><a href="https://mne.tools/">MNE-Python</a></strong>: reading, filtering, rereferencing, ICA, spectra and scalp maps. Gramfort A, Luessi M, Larson E, et al. MEG and EEG data analysis with MNE-Python. <em>Frontiers in Neuroscience</em>. 2013;7:267. <a href="https://doi.org/10.3389/fnins.2013.00267">doi:10.3389/fnins.2013.00267</a></li>
+      <li><strong><a href="https://github.com/sccn/ICLabel">ICLabel</a></strong>: classification of ICA components. Pion-Tonachini L, Kreutz-Delgado K, Makeig S. <em>NeuroImage</em>. 2019;198:181–197. <a href="https://doi.org/10.1016/j.neuroimage.2019.05.026">doi:10.1016/j.neuroimage.2019.05.026</a></li>
+      <li><strong><a href="https://mne.tools/mne-icalabel/">MNE-ICALabel</a></strong>: ICLabel in Python. Li A, Feitelberg J, Saini AP, Höchenberger R, Scheltienne M. <em>Journal of Open Source Software</em>. 2022;7(76):4484. <a href="https://doi.org/10.21105/joss.04484">doi:10.21105/joss.04484</a></li>
+      <li><strong>ICA algorithms</strong>: FastICA, Hyvärinen A. <em>IEEE Transactions on Neural Networks</em>. 1999;10(3):626–634. <a href="https://doi.org/10.1109/72.761722">doi:10.1109/72.761722</a>. Extended Infomax, Lee TW, Girolami M, Sejnowski TJ. <em>Neural Computation</em>. 1999;11(2):417–441. <a href="https://doi.org/10.1162/089976699300016719">doi:10.1162/089976699300016719</a>. <a href="https://github.com/mind-inria/picard">Picard</a>, Ablin P, Cardoso JF, Gramfort A. <em>IEEE Transactions on Signal Processing</em>. 2018;66(15):4040–4049. <a href="https://doi.org/10.1109/TSP.2018.2844203">doi:10.1109/TSP.2018.2844203</a></li>
+      <li><strong><a href="https://github.com/VisLab/EEG-Clean-Tools">PREP</a></strong>: artifact criteria used in our preprocessing study. Bigdely-Shamlo N, Mullen T, Kothe C, Su KM, Robbins KA. <em>Frontiers in Neuroinformatics</em>. 2015;9:16. <a href="https://doi.org/10.3389/fninf.2015.00016">doi:10.3389/fninf.2015.00016</a></li>
+    </ul>
+
+    <h3>File formats and data standards</h3>
+    <ul class="refs">
+      <li><strong><a href="https://neuralensemble.org/neo/">Neo</a></strong>: import of Micromed TRC recordings. Garcia S, Guarino D, Jaillet F, et al. <em>Frontiers in Neuroinformatics</em>. 2014;8:10. <a href="https://doi.org/10.3389/fninf.2014.00010">doi:10.3389/fninf.2014.00010</a></li>
+      <li><strong><a href="https://mne.tools/mne-bids/">MNE-BIDS</a></strong>: reading BIDS datasets. Appelhoff S, Sanderson M, Brooks TL, et al. <em>Journal of Open Source Software</em>. 2019;4(44):1896. <a href="https://doi.org/10.21105/joss.01896">doi:10.21105/joss.01896</a></li>
+      <li><strong><a href="https://bids.neuroimaging.io/">EEG-BIDS</a></strong>: the data standard. Pernet CR, Appelhoff S, Gorgolewski KJ, et al. <em>Scientific Data</em>. 2019;6:103. <a href="https://doi.org/10.1038/s41597-019-0104-8">doi:10.1038/s41597-019-0104-8</a></li>
+      <li><strong>Format conversion</strong>: <a href="https://github.com/the-siesta-group/edfio">edfio</a> (EDF), <a href="https://github.com/bids-standard/pybv">pybv</a> (BrainVision) and <a href="https://github.com/jackz314/eeglabio">eeglabio</a> (EEGLAB).</li>
+    </ul>
+
+    <h3>IED screening</h3>
+    <ul class="refs">
+      <li><strong><a href="https://github.com/SenuaLab/EEG-IED-Detection">SenuaLab EEG IED Detection</a></strong>: the released models, which build on the three works below.</li>
+      <li><strong><a href="https://doi.org/10.6084/m9.figshare.28069568">vEpiSet</a></strong>: training data (CC BY 4.0). Lin N, Zheng M, Li L, et al. An EEG dataset for interictal epileptiform discharge with spatial distribution information. <em>Scientific Data</em>. 2025;12:229. <a href="https://doi.org/10.1038/s41597-025-04523-8">doi:10.1038/s41597-025-04523-8</a></li>
+      <li><strong><a href="https://github.com/BINE022/EEGPT">EEGPT</a></strong>: EEG foundation model. EEGPT: Pretrained Transformer for Universal and Reliable Representation of EEG Signals. <em>NeurIPS</em>. 2024. <a href="https://openreview.net/forum?id=lvS2b8CjG5">openreview.net</a></li>
+      <li><strong><a href="https://papers.miccai.org/miccai-2025/paper/3347_paper.pdf">EEG-DINO</a></strong>: EEG foundation model. Wang X, Liu X, Liu X, et al. EEG-DINO: Learning EEG Foundation Models via Hierarchical Self-Distillation. <em>MICCAI</em>. 2025.</li>
+    </ul>
+
+    <h3>EEG data</h3>
+    <ul class="refs">
+      <li><strong><a href="https://isip.piconepress.com/projects/tuh_eeg/">TUH EEG Corpus</a></strong>: used in our validation study. Obeid I, Picone J. The Temple University Hospital EEG Data Corpus. <em>Frontiers in Neuroscience</em>. 2016;10:196. <a href="https://doi.org/10.3389/fnins.2016.00196">doi:10.3389/fnins.2016.00196</a></li>
+      <li><strong>University Hospital Bonn</strong>: the external validation cohort, from Serlin Y, Imtiaz H, Avigdor T, et al. <em>eBioMedicine</em>. 2025;116:105780. <a href="https://doi.org/10.1016/j.ebiom.2025.105780">doi:10.1016/j.ebiom.2025.105780</a></li>
+      <li><strong><a href="https://openneuro.org/">OpenNeuro</a></strong>: Markiewicz CJ, Gorgolewski KJ, Feingold F, et al. <em>eLife</em>. 2021;10:e71774. <a href="https://doi.org/10.7554/eLife.71774">doi:10.7554/eLife.71774</a>. Our preprocessing study used dataset ds004148, Wang Y, Duan W, Dong D, Ding L, Lei X. <em>Scientific Data</em>. 2022;9:566. <a href="https://doi.org/10.1038/s41597-022-01607-9">doi:10.1038/s41597-022-01607-9</a></li>
+      <li><strong><a href="https://registry.opendata.aws/bdsp-harvard-eeg/">Harvard Electroencephalography Database</a></strong>: supported by NeuroWeave Scanner, hosted by the Brain Data Science Platform. Sun C, Jing J, Turley N, et al. <em>Epilepsia</em>. 2025;66(9):3411–3425. <a href="https://doi.org/10.1111/epi.18487">doi:10.1111/epi.18487</a></li>
+    </ul>
+
+    <h3>Scientific Python and interface</h3>
+    <ul class="refs">
+      <li><strong><a href="https://numpy.org/">NumPy</a></strong>: Harris CR, Millman KJ, van der Walt SJ, et al. <em>Nature</em>. 2020;585:357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a></li>
+      <li><strong><a href="https://scipy.org/">SciPy</a></strong>: Virtanen P, Gommers R, Oliphant TE, et al. <em>Nature Methods</em>. 2020;17:261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
+      <li><strong><a href="https://scikit-learn.org/">scikit-learn</a></strong>: Pedregosa F, Varoquaux G, Gramfort A, et al. <em>Journal of Machine Learning Research</em>. 2011;12:2825–2830.</li>
+      <li><strong><a href="https://matplotlib.org/">Matplotlib</a></strong>: Hunter JD. <em>Computing in Science &amp; Engineering</em>. 2007;9(3):90–95. <a href="https://doi.org/10.1109/MCSE.2007.55">doi:10.1109/MCSE.2007.55</a></li>
+      <li><strong><a href="https://seaborn.pydata.org/">seaborn</a></strong>: Waskom ML. <em>Journal of Open Source Software</em>. 2021;6(60):3021. <a href="https://doi.org/10.21105/joss.03021">doi:10.21105/joss.03021</a></li>
+      <li><strong>Event clustering</strong> in the validation study: <a href="https://umap-learn.readthedocs.io/">UMAP</a>, McInnes L, Healy J, Saul N, Grossberger L. <em>Journal of Open Source Software</em>. 2018;3(29):861. <a href="https://doi.org/10.21105/joss.00861">doi:10.21105/joss.00861</a>. <a href="https://hdbscan.readthedocs.io/">HDBSCAN</a>, Campello RJGB, Moulavi D, Sander J. In: <em>Advances in Knowledge Discovery and Data Mining</em>. Springer; 2013:160–172.</li>
+      <li><strong>Also used</strong>: <a href="https://www.python.org/">Python</a>, <a href="https://pandas.pydata.org/">pandas</a>, <a href="https://streamlit.io/">Streamlit</a>, <a href="https://plotly.com/python/">Plotly</a>, <a href="https://onnxruntime.ai/">ONNX Runtime</a>, <a href="https://python-pillow.org/">Pillow</a>, <a href="https://openpyxl.readthedocs.io/">openpyxl</a>, <a href="https://python-docx.readthedocs.io/">python-docx</a> and <a href="https://pyinstaller.org/">PyInstaller</a>.</li>
+    </ul>
+
+    <p>Each project is the work of its own authors and keeps its own licence. Their inclusion here does not imply that they endorse NeuroWeave.</p>
   </section>
 
   <section class="content-section" id="intended-use">
